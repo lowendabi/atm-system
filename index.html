@@ -33,7 +33,7 @@
               <span class="brand-logo-fallback brand-logo-fallback--qb" aria-hidden="true">QB</span>
             </span>
             <span class="atm-topbar__bank">Quantum Bank</span>
-            <span class="atm-topbar__tid tabular-nums">TID: 5628482</span>
+            <span class="atm-topbar__tid tabular-nums">TID: 1925916</span>
           </div>
 
           <div class="atm-topbar__right" id="atm-topbar-controls" hidden>
@@ -525,8 +525,8 @@
                   <line x1="11" y1="34" x2="42" y2="34" stroke="#F3F6F5" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
               </div>
-              <h1 class="status-headline">Reading your card...</h1>
-              <p class="status-sub">Please do not remove your card.</p>
+              <h1 class="status-headline" data-i18n="cardRead.title">Reading your card...</h1>
+              <p class="status-sub" data-i18n="cardRead.sub">Please do not remove your card.</p>
               <div class="linear-bar" aria-hidden="true">
                 <div class="linear-bar__fill" id="card-read-bar"></div>
               </div>
@@ -762,9 +762,9 @@
                   </div>
 
                   <div class="mix-row" role="group" aria-label="Note mix preference">
-                    <span class="mix-row__label">Note Mix:</span>
-                    <button type="button" class="chip-btn is-active" data-w-mix="standard">Standard (₱1,000 / ₱500 / ₱100)</button>
-                    <button type="button" class="chip-btn" data-w-mix="small">Small Bills (₱500 / ₱100)</button>
+                    <span class="mix-row__label" data-i18n="withdraw.noteMix">Note Mix:</span>
+                    <button type="button" class="chip-btn is-active" data-w-mix="standard" data-i18n="withdraw.mixStandard">Standard (₱1,000 / ₱500 / ₱100)</button>
+                    <button type="button" class="chip-btn" data-w-mix="small" data-i18n="withdraw.mixSmall">Small Bills (₱500 / ₱100)</button>
                   </div>
 
                   <div class="alert-banner alert-banner--error" id="withdraw-error-banner" role="alert" hidden>
@@ -827,8 +827,8 @@
                   <h2 class="confirm-panel__title" data-i18n="withdraw.confirmTitle">Confirm Cash Withdrawal</h2>
 
                   <div class="fee-disclosure-box" id="w-fee-disclosure">
-                    <strong id="w-fee-disclosure-title">BSP Acquirer Fee Disclosure</strong>
-                    <p id="w-fee-disclosure-copy">On-Us Quantum Bank ATM transaction — ₱0.00 acquirer fee applies.</p>
+                    <strong id="w-fee-disclosure-title" data-i18n="withdraw.feeDiscTitle">BSP Acquirer Fee Disclosure</strong>
+                    <p id="w-fee-disclosure-copy" data-i18n="withdraw.feeDiscCopy">On-Us Quantum Bank ATM transaction — ₱0.00 acquirer fee applies.</p>
                   </div>
 
                   <dl class="confirm-dl">
@@ -849,7 +849,7 @@
                       <dd class="confirm-dl__big tabular-nums" id="w-confirm-total">₱0.00</dd>
                     </div>
                     <div class="confirm-dl__row">
-                      <dt data-i18n="withdraw.bills">Dispensed Notes</dt>
+                      <dt data-i18n="withdraw.dispensedNotes">Dispensed Notes</dt>
                       <dd class="tabular-nums" id="w-confirm-notes">—</dd>
                     </div>
                   </dl>
@@ -899,7 +899,7 @@
                     <span class="field__label" data-i18n="cam.addNotes">Insert Bills into Cash Bin</span>
                     <div class="cam-denom-grid">
                       <div class="cam-denom-row">
-                        <strong class="tabular-nums">₱1,000 Bills</strong>
+                        <strong class="tabular-nums" data-i18n="cam.bills1000">₱1,000 Bills</strong>
                         <div class="cam-stepper">
                           <button type="button" class="btn btn--secondary btn--md" data-cam-add="1000" data-cam-delta="-1">−1</button>
                           <span class="cam-count tabular-nums" id="cam-cnt-1000">0</span>
@@ -908,7 +908,7 @@
                         </div>
                       </div>
                       <div class="cam-denom-row">
-                        <strong class="tabular-nums">₱500 Bills</strong>
+                        <strong class="tabular-nums" data-i18n="cam.bills500">₱500 Bills</strong>
                         <div class="cam-stepper">
                           <button type="button" class="btn btn--secondary btn--md" data-cam-add="500" data-cam-delta="-1">−1</button>
                           <span class="cam-count tabular-nums" id="cam-cnt-500">0</span>
@@ -917,7 +917,7 @@
                         </div>
                       </div>
                       <div class="cam-denom-row">
-                        <strong class="tabular-nums">₱100 Bills</strong>
+                        <strong class="tabular-nums" data-i18n="cam.bills100">₱100 Bills</strong>
                         <div class="cam-stepper">
                           <button type="button" class="btn btn--secondary btn--md" data-cam-add="100" data-cam-delta="-1">−1</button>
                           <span class="cam-count tabular-nums" id="cam-cnt-100">0</span>
@@ -932,21 +932,21 @@
                 <div class="panel">
                   <div class="summary-box">
                     <div class="summary-line">
-                      <span>Bills in Bin</span>
+                      <span data-i18n="cam.billsInBin">Bills in Bin</span>
                       <strong class="tabular-nums" id="cam-total-bills">0 / 100 bills</strong>
                     </div>
                     <div class="summary-line">
-                      <span>Estimated Total</span>
+                      <span data-i18n="cam.estimatedTotal">Estimated Total</span>
                       <strong class="summary-line__big tabular-nums" id="cam-total-amount">₱0.00</strong>
                     </div>
                     <div class="summary-line">
-                      <span>Daily Deposit Limit Left</span>
+                      <span data-i18n="cam.dailyLeft">Daily Deposit Limit Left</span>
                       <strong class="tabular-nums" id="cam-daily-left">₱100,000.00</strong>
                     </div>
                   </div>
 
                   <div class="cam-quick-bundles">
-                    <span class="field__label">Quick Bundles</span>
+                    <span class="field__label" data-i18n="cam.quickBundles">Quick Bundles</span>
                     <div class="preset-grid">
                       <button type="button" class="preset-btn tabular-nums" data-cam-bundle="1000">₱1,000</button>
                       <button type="button" class="preset-btn tabular-nums" data-cam-bundle="5000">₱5,000</button>
@@ -959,16 +959,16 @@
                   </div>
 
                   <div class="panel-bottom-btns">
-                    <button type="button" class="btn btn--secondary btn--lg" id="btn-cam-clear">Clear Bin</button>
-                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-count" disabled>Close Bin &amp; Count Notes</button>
+                    <button type="button" class="btn btn--secondary btn--lg" id="btn-cam-clear" data-i18n="cam.clearBin">Clear Bin</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-count" disabled data-i18n="cam.closeCount">Close Bin &amp; Count Notes</button>
                   </div>
                 </div>
               </div>
 
               <div class="confirm-center" id="cam-step-counting" hidden>
                 <div class="status-center status-center--compact">
-                  <h2 class="status-headline">Counting and verifying notes...</h2>
-                  <p class="status-sub">Please wait while the cash acceptor checks each bill.</p>
+                  <h2 class="status-headline" data-i18n="cam.countingTitle">Counting and verifying notes...</h2>
+                  <p class="status-sub" data-i18n="cam.countingSub">Please wait while the cash acceptor checks each bill.</p>
                   <div class="linear-bar" aria-hidden="true">
                     <div class="linear-bar__fill" id="cam-count-bar"></div>
                   </div>
@@ -977,16 +977,16 @@
 
               <div class="confirm-center" id="cam-step-verify" hidden>
                 <div class="confirm-panel confirm-panel--wide">
-                  <h2 class="confirm-panel__title">Verified Cash Deposit Summary</h2>
+                  <h2 class="confirm-panel__title" data-i18n="cam.verifyTitle">Verified Cash Deposit Summary</h2>
                   <div class="cam-breakdown-table" id="cam-verify-breakdown"></div>
                   <div class="cam-verify-total">
-                    <span>Total Deposit to <strong id="cam-verify-acct">Savings</strong></span>
+                    <span><span data-i18n="cam.totalDepositTo">Total Deposit to</span> <strong id="cam-verify-acct">Savings</strong></span>
                     <strong class="tabular-nums" id="cam-verify-total">₱0.00</strong>
                   </div>
                   <div class="cam-verify-actions">
-                    <button type="button" class="btn btn--danger-outline btn--xl" id="btn-cam-return">Return Cash / Cancel</button>
-                    <button type="button" class="btn btn--secondary btn--xl" id="btn-cam-add-more">Add Cash</button>
-                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-confirm">Confirm Deposit</button>
+                    <button type="button" class="btn btn--danger-outline btn--xl" id="btn-cam-return" data-i18n="cam.returnCancel">Return Cash / Cancel</button>
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-cam-add-more" data-i18n="cam.addCash">Add Cash</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-confirm" data-i18n="cam.confirmDeposit">Confirm Deposit</button>
                   </div>
                 </div>
               </div>
@@ -1006,18 +1006,18 @@
                 </button>
                 <div class="flow-top__titles">
                   <h1 class="screen-title" data-i18n="transfer.title">Fund Transfer</h1>
-                  <p class="screen-subtitle">Quantum Internal (₱0 fee, instant), InstaPay (24/7 real-time, max ₱50,000), or PESONet (10 AM / 1 PM / 4 PM PHT).</p>
+                  <p class="screen-subtitle" data-i18n="transfer.subtitle">Quantum Internal (₱0 fee, instant), InstaPay (24/7 real-time, max ₱50,000), or PESONet (10 AM / 1 PM / 4 PM PHT).</p>
                 </div>
               </div>
 
               <div class="two-col" id="transfer-step-entry">
                 <div class="panel panel--scroll">
                   <div class="dir-head">
-                    <input type="search" class="input-ctrl" id="transfer-search" placeholder="Search Quantum Bank, PH banks &amp; e-wallets..." autocomplete="off">
+                    <input type="search" class="input-ctrl" id="transfer-search" placeholder="Search Quantum Bank, PH banks &amp; e-wallets..." data-i18n-placeholder="transfer.searchPlaceholder" autocomplete="off">
                     <div class="chip-row" id="transfer-cat-row" role="group" aria-label="Institution filter">
-                      <button type="button" class="chip-btn is-active" data-inst-cat="all">All (16)</button>
-                      <button type="button" class="chip-btn" data-inst-cat="bank">Banks</button>
-                      <button type="button" class="chip-btn" data-inst-cat="ewallet">E-Wallets</button>
+                      <button type="button" class="chip-btn is-active" data-inst-cat="all" data-i18n="transfer.filterAll">All (16)</button>
+                      <button type="button" class="chip-btn" data-inst-cat="bank" data-i18n="transfer.filterBanks">Banks</button>
+                      <button type="button" class="chip-btn" data-inst-cat="ewallet" data-i18n="transfer.filterEwallets">E-Wallets</button>
                     </div>
                   </div>
                   <div class="partner-grid" id="transfer-inst-grid" role="radiogroup" aria-label="Receiving institution"></div>
@@ -1025,12 +1025,12 @@
 
                 <div class="panel">
                   <div class="field">
-                    <label class="field__label" for="transfer-src-acct">From Account</label>
+                    <label class="field__label" for="transfer-src-acct" data-i18n="transfer.fromAcct">From Account</label>
                     <select class="select-ctrl" id="transfer-src-acct"></select>
                   </div>
 
                   <div class="field">
-                    <span class="field__label">Payment Rail</span>
+                    <span class="field__label" data-i18n="transfer.paymentRail">Payment Rail</span>
                     <div class="rail-grid" id="transfer-rail-grid" role="radiogroup" aria-label="Payment rail">
                       <button type="button" class="rail-btn rail-btn--full" data-rail="internal" role="radio" aria-checked="false" disabled hidden>
                         <div class="rail-btn__top">
@@ -1038,9 +1038,9 @@
                             <img class="brand-logo-img" src="assets/logos/quantum-bank-dark.svg" alt="Quantum Bank" loading="lazy" onload="this.dataset.loaded='true';" onerror="this.hidden=true;">
                             <span class="rail-qb-label">Quantum Internal</span>
                           </span>
-                          <span class="pill pill--ok">On-Us Instant</span>
+                          <span class="pill pill--ok" data-i18n="transfer.pillOnUs">On-Us Instant</span>
                         </div>
-                        <span class="rail-btn__meta tabular-nums">Fee ₱0.00 · Limit ₱500,000 · Instant on-us credit</span>
+                        <span class="rail-btn__meta tabular-nums" data-i18n="transfer.metaInternal">Fee ₱0.00 · Limit ₱500,000 · Instant on-us credit</span>
                       </button>
 
                       <button type="button" class="rail-btn is-selected" data-rail="instapay" role="radio" aria-checked="true">
@@ -1051,7 +1051,7 @@
                           </span>
                           <span class="pill pill--ok">24/7 &lt;20s</span>
                         </div>
-                        <span class="rail-btn__meta tabular-nums">Fee ₱15.00 · Limit ₱50,000</span>
+                        <span class="rail-btn__meta tabular-nums" data-i18n="transfer.metaInstapay">Fee ₱15.00 · Limit ₱50,000</span>
                       </button>
 
                       <button type="button" class="rail-btn" data-rail="pesonet" role="radio" aria-checked="false">
@@ -1060,35 +1060,35 @@
                             <img class="brand-logo-img" src="assets/logos/pesonet.svg" alt="PESONet" loading="lazy" onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;" onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;">
                             <span class="brand-logo-fallback">PESONet</span>
                           </span>
-                          <span class="pill pill--info">Batch</span>
+                          <span class="pill pill--info" data-i18n="transfer.pillBatch">Batch</span>
                         </div>
-                        <span class="rail-btn__meta tabular-nums">Fee ₱0.00 · 10A/1P/4P PHT</span>
+                        <span class="rail-btn__meta tabular-nums" data-i18n="transfer.metaPesonet">Fee ₱0.00 · 10A/1P/4P PHT</span>
                       </button>
                     </div>
                   </div>
 
                   <div class="row-2">
                     <div class="field">
-                      <label class="field__label" for="transfer-acct-input" id="transfer-acct-label">Recipient Account</label>
+                      <label class="field__label" for="transfer-acct-input" id="transfer-acct-label" data-i18n="transfer.recipientAcct">Recipient Account</label>
                       <input type="text" inputmode="numeric" class="input-ctrl tabular-nums" id="transfer-acct-input" placeholder="10–12 digits" autocomplete="off">
                     </div>
                     <div class="field">
-                      <label class="field__label" for="transfer-name-input">Recipient Name</label>
+                      <label class="field__label" for="transfer-name-input" data-i18n="transfer.recipientName">Recipient Name</label>
                       <input type="text" class="input-ctrl" id="transfer-name-input" placeholder="Maria Dela Cruz" autocomplete="off">
                     </div>
                   </div>
 
                   <div class="row-2">
                     <div class="field">
-                      <label class="field__label" for="transfer-amt-input">Amount (PHP)</label>
+                      <label class="field__label" for="transfer-amt-input" data-i18n="transfer.amountLabel">Amount (PHP)</label>
                       <div class="amount-box amount-box--sm">
                         <span class="amount-box__sym" aria-hidden="true">₱</span>
                         <input type="text" inputmode="decimal" class="amount-box__input tabular-nums" id="transfer-amt-input" placeholder="0.00" autocomplete="off">
                       </div>
                     </div>
                     <div class="field">
-                      <label class="field__label" for="transfer-note-input">Reference Note</label>
-                      <input type="text" class="input-ctrl" id="transfer-note-input" placeholder="Optional" maxlength="40" autocomplete="off">
+                      <label class="field__label" for="transfer-note-input" data-i18n="transfer.refNote">Reference Note</label>
+                      <input type="text" class="input-ctrl" id="transfer-note-input" placeholder="Optional" data-i18n-placeholder="transfer.optionalPlaceholder" maxlength="40" autocomplete="off">
                     </div>
                   </div>
 
@@ -1096,14 +1096,14 @@
                     <span id="transfer-error-text"></span>
                   </div>
 
-                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-transfer-review">Validate Payee &amp; Review</button>
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-transfer-review" data-i18n="transfer.reviewBtn">Validate Payee &amp; Review</button>
                 </div>
               </div>
 
               <div class="confirm-center" id="transfer-step-confirm" hidden>
                 <div class="confirm-panel confirm-panel--wide">
                   <div class="confirm-panel__head">
-                    <h2 class="confirm-panel__title">Confirm Fund Transfer</h2>
+                    <h2 class="confirm-panel__title" data-i18n="transfer.confirmTitle">Confirm Fund Transfer</h2>
                     <span class="pill pill--info" id="t-confirm-rail">InstaPay · Real-Time</span>
                   </div>
 
@@ -1116,19 +1116,19 @@
                   </div>
 
                   <dl class="confirm-dl confirm-dl--2col">
-                    <div class="confirm-dl__row"><dt>From Account</dt><dd class="tabular-nums" id="t-confirm-from">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Receiving Institution</dt><dd id="t-confirm-bank">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Recipient Number</dt><dd class="tabular-nums" id="t-confirm-acct">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Recipient Name</dt><dd id="t-confirm-name">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Transfer Amount</dt><dd class="tabular-nums" id="t-confirm-amount">₱0.00</dd></div>
-                    <div class="confirm-dl__row"><dt>Rail Fee</dt><dd class="tabular-nums" id="t-confirm-fee">₱15.00</dd></div>
-                    <div class="confirm-dl__row"><dt>Clearing / Settlement</dt><dd id="t-confirm-settle">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="t-confirm-total">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblFrom">From Account</dt><dd class="tabular-nums" id="t-confirm-from">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblInstitution">Receiving Institution</dt><dd id="t-confirm-bank">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblRecNum">Recipient Number</dt><dd class="tabular-nums" id="t-confirm-acct">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblRecName">Recipient Name</dt><dd id="t-confirm-name">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblAmount">Transfer Amount</dt><dd class="tabular-nums" id="t-confirm-amount">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblFee">Rail Fee</dt><dd class="tabular-nums" id="t-confirm-fee">₱15.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblSettlement">Clearing / Settlement</dt><dd id="t-confirm-settle">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="transfer.lblTotal">Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="t-confirm-total">₱0.00</dd></div>
                   </dl>
 
                   <div class="confirm-btns">
-                    <button type="button" class="btn btn--secondary btn--xl" id="btn-transfer-back">Back</button>
-                    <button type="button" class="btn btn--primary btn--xl" id="btn-transfer-authorize">Authorize Transfer</button>
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-transfer-back" data-i18n="common.back">Back</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-transfer-authorize" data-i18n="transfer.authorizeBtn">Authorize Transfer</button>
                   </div>
                 </div>
               </div>
@@ -1148,19 +1148,19 @@
                 </button>
                 <div class="flow-top__titles">
                   <h1 class="screen-title" data-i18n="bills.title">Pay Bills</h1>
-                  <p class="screen-subtitle">Utilities, telecom, and Philippine government agencies.</p>
+                  <p class="screen-subtitle" data-i18n="bills.subtitle">Utilities, telecom, and Philippine government agencies.</p>
                 </div>
               </div>
 
               <div class="two-col" id="bills-step-entry">
                 <div class="panel panel--scroll">
                   <div class="dir-head">
-                    <input type="search" class="input-ctrl" id="bills-search" placeholder="Search Meralco, PLDT, SSS, Pag-IBIG..." autocomplete="off">
+                    <input type="search" class="input-ctrl" id="bills-search" placeholder="Search Meralco, PLDT, SSS, Pag-IBIG..." data-i18n-placeholder="bills.searchPlaceholder" autocomplete="off">
                     <div class="chip-row" id="bills-cat-row" role="group" aria-label="Biller category">
-                      <button type="button" class="chip-btn is-active" data-biller-cat="all">All (9)</button>
-                      <button type="button" class="chip-btn" data-biller-cat="utilities">Utilities</button>
-                      <button type="button" class="chip-btn" data-biller-cat="telecom">Telecom</button>
-                      <button type="button" class="chip-btn" data-biller-cat="government">Government</button>
+                      <button type="button" class="chip-btn is-active" data-biller-cat="all" data-i18n="bills.filterAll">All (9)</button>
+                      <button type="button" class="chip-btn" data-biller-cat="utilities" data-i18n="bills.filterUtilities">Utilities</button>
+                      <button type="button" class="chip-btn" data-biller-cat="telecom" data-i18n="bills.filterTelecom">Telecom</button>
+                      <button type="button" class="chip-btn" data-biller-cat="government" data-i18n="bills.filterGov">Government</button>
                     </div>
                   </div>
                   <div class="partner-grid partner-grid--2col" id="bills-grid" role="radiogroup" aria-label="Select biller"></div>
@@ -1173,7 +1173,7 @@
                   </div>
 
                   <div class="field">
-                    <label class="field__label" for="bills-src-acct">Pay From Account</label>
+                    <label class="field__label" for="bills-src-acct" data-i18n="bills.payFrom">Pay From Account</label>
                     <select class="select-ctrl" id="bills-src-acct"></select>
                   </div>
 
@@ -1184,11 +1184,11 @@
 
                   <div class="row-2">
                     <div class="field">
-                      <label class="field__label" for="bills-sub-input">Account / Member Name</label>
+                      <label class="field__label" for="bills-sub-input" data-i18n="bills.memberName">Account / Member Name</label>
                       <input type="text" class="input-ctrl" id="bills-sub-input" autocomplete="off">
                     </div>
                     <div class="field">
-                      <label class="field__label" for="bills-amt-input">Amount (PHP)</label>
+                      <label class="field__label" for="bills-amt-input" data-i18n="bills.amountLabel">Amount (PHP)</label>
                       <div class="amount-box amount-box--sm">
                         <span class="amount-box__sym" aria-hidden="true">₱</span>
                         <input type="text" inputmode="decimal" class="amount-box__input tabular-nums" id="bills-amt-input" placeholder="0.00" autocomplete="off">
@@ -1197,7 +1197,7 @@
                   </div>
 
                   <div class="summary-line summary-line--strip tabular-nums">
-                    <span>Convenience Fee</span>
+                    <span data-i18n="bills.convFee">Convenience Fee</span>
                     <strong id="bills-fee-val">₱0.00</strong>
                   </div>
 
@@ -1205,25 +1205,25 @@
                     <span id="bills-error-text"></span>
                   </div>
 
-                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-bills-review">Review Bill Payment</button>
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-bills-review" data-i18n="bills.reviewBtn">Review Bill Payment</button>
                 </div>
               </div>
 
               <div class="confirm-center" id="bills-step-confirm" hidden>
                 <div class="confirm-panel">
-                  <h2 class="confirm-panel__title">Confirm Bill Payment</h2>
+                  <h2 class="confirm-panel__title" data-i18n="bills.confirmTitle">Confirm Bill Payment</h2>
                   <dl class="confirm-dl">
-                    <div class="confirm-dl__row"><dt>Biller</dt><dd id="b-confirm-biller">—</dd></div>
-                    <div class="confirm-dl__row"><dt id="b-confirm-ref-lbl">Reference</dt><dd class="tabular-nums" id="b-confirm-ref">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Member / Account Holder</dt><dd id="b-confirm-sub">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Source Account</dt><dd class="tabular-nums" id="b-confirm-acct">—</dd></div>
-                    <div class="confirm-dl__row"><dt>Bill Amount</dt><dd class="tabular-nums" id="b-confirm-amt">₱0.00</dd></div>
-                    <div class="confirm-dl__row"><dt>Convenience Fee</dt><dd class="tabular-nums" id="b-confirm-fee">₱0.00</dd></div>
-                    <div class="confirm-dl__row"><dt>Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="b-confirm-total">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblBiller">Biller</dt><dd id="b-confirm-biller">—</dd></div>
+                    <div class="confirm-dl__row"><dt id="b-confirm-ref-lbl" data-i18n="bills.lblRef">Reference</dt><dd class="tabular-nums" id="b-confirm-ref">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblMember">Member / Account Holder</dt><dd id="b-confirm-sub">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblSource">Source Account</dt><dd class="tabular-nums" id="b-confirm-acct">—</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblAmount">Bill Amount</dt><dd class="tabular-nums" id="b-confirm-amt">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblFee">Convenience Fee</dt><dd class="tabular-nums" id="b-confirm-fee">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt data-i18n="bills.lblTotal">Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="b-confirm-total">₱0.00</dd></div>
                   </dl>
                   <div class="confirm-btns">
-                    <button type="button" class="btn btn--secondary btn--xl" id="btn-bills-back">Back</button>
-                    <button type="button" class="btn btn--primary btn--xl" id="btn-bills-authorize">Pay Bill Now</button>
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-bills-back" data-i18n="common.back">Back</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-bills-authorize" data-i18n="bills.payNowBtn">Pay Bill Now</button>
                   </div>
                 </div>
               </div>
@@ -1243,20 +1243,17 @@
                 </button>
                 <div class="flow-top__titles">
                   <h1 class="screen-title" data-i18n="balance.title">Balance Inquiry</h1>
-                  <p class="screen-subtitle">Available and ledger PHP balances across your Quantum Bank accounts.</p>
+                  <p class="screen-subtitle" data-i18n="balance.subtitle">Available and ledger PHP balances across your Quantum Bank accounts.</p>
                 </div>
-                <button type="button" class="btn btn--secondary btn--lg" data-toggle-privacy>
-                  <span class="privacy-label">Show</span>
-                </button>
               </div>
 
               <div class="balance-grid" id="balance-cards-grid"></div>
 
               <div class="eco-bar">
-                <p class="eco-bar__note">No paper receipt is printed for on-screen balance inquiry unless requested.</p>
+                <p class="eco-bar__note" data-i18n="balance.ecoNote">No paper receipt is printed for on-screen balance inquiry unless requested.</p>
                 <div class="eco-bar__btns">
-                  <button type="button" class="btn btn--secondary btn--lg" data-nav="history">Transaction History</button>
-                  <button type="button" class="btn btn--primary btn--lg" id="btn-request-bal-slip">Request Balance Slip</button>
+                  <button type="button" class="btn btn--secondary btn--lg" data-nav="history" data-i18n="menu.history">Transaction History</button>
+                  <button type="button" class="btn btn--primary btn--lg" id="btn-request-bal-slip" data-i18n="balance.requestSlip">Request Balance Slip</button>
                 </div>
               </div>
             </div>
@@ -1275,7 +1272,7 @@
                 </button>
                 <div class="flow-top__titles">
                   <h1 class="screen-title" data-i18n="history.title">Transaction History</h1>
-                  <p class="screen-subtitle">Select any row to inspect its thermal receipt summary.</p>
+                  <p class="screen-subtitle" data-i18n="history.subtitle">Select any row to inspect its thermal receipt summary.</p>
                 </div>
                 <button type="button" class="btn btn--secondary btn--lg" data-toggle-privacy>
                   <span class="privacy-label">Show</span>
@@ -1284,21 +1281,21 @@
 
               <div class="table-bar">
                 <div class="chip-row" id="history-type-row" role="group" aria-label="Filter type">
-                  <button type="button" class="chip-btn is-active" data-tx-type="all">All</button>
-                  <button type="button" class="chip-btn" data-tx-type="withdraw">Withdraw</button>
-                  <button type="button" class="chip-btn" data-tx-type="deposit">Deposit</button>
-                  <button type="button" class="chip-btn" data-tx-type="transfer">Transfer</button>
-                  <button type="button" class="chip-btn" data-tx-type="bill">Bills</button>
+                  <button type="button" class="chip-btn is-active" data-tx-type="all" data-i18n="history.filterAll">All</button>
+                  <button type="button" class="chip-btn" data-tx-type="withdraw" data-i18n="history.filterWithdraw">Withdraw</button>
+                  <button type="button" class="chip-btn" data-tx-type="deposit" data-i18n="history.filterDeposit">Deposit</button>
+                  <button type="button" class="chip-btn" data-tx-type="transfer" data-i18n="history.filterTransfer">Transfer</button>
+                  <button type="button" class="chip-btn" data-tx-type="bill" data-i18n="history.filterBills">Bills</button>
                 </div>
                 <div class="table-bar__right">
                   <select class="select-ctrl select-ctrl--sm" id="history-acct-filter" aria-label="Filter account"></select>
                   <select class="select-ctrl select-ctrl--sm" id="history-sort" aria-label="Sort">
-                    <option value="date_desc">Newest First</option>
-                    <option value="date_asc">Oldest First</option>
-                    <option value="amount_desc">Highest Amount</option>
-                    <option value="amount_asc">Lowest Amount</option>
+                    <option value="date_desc" data-i18n="history.sortNewest">Newest First</option>
+                    <option value="date_asc" data-i18n="history.sortOldest">Oldest First</option>
+                    <option value="amount_desc" data-i18n="history.sortHighest">Highest Amount</option>
+                    <option value="amount_asc" data-i18n="history.sortLowest">Lowest Amount</option>
                   </select>
-                  <input type="search" class="input-ctrl input-ctrl--sm" id="history-search" placeholder="Search ref, bank, biller..." autocomplete="off">
+                  <input type="search" class="input-ctrl input-ctrl--sm" id="history-search" placeholder="Search ref, bank, biller..." data-i18n-placeholder="history.searchPlaceholder" autocomplete="off">
                 </div>
               </div>
 
@@ -1306,18 +1303,18 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th scope="col">Date &amp; Time</th>
-                      <th scope="col">Reference ID</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Type</th>
-                      <th scope="col" class="text-right">Amount</th>
-                      <th scope="col" class="text-right">Balance After</th>
-                      <th scope="col" class="text-right">Summary</th>
+                      <th scope="col" data-i18n="history.colDate">Date &amp; Time</th>
+                      <th scope="col" data-i18n="history.colRef">Reference ID</th>
+                      <th scope="col" data-i18n="history.colDesc">Description</th>
+                      <th scope="col" data-i18n="history.colType">Type</th>
+                      <th scope="col" class="text-right" data-i18n="history.colAmount">Amount</th>
+                      <th scope="col" class="text-right" data-i18n="history.colBalAfter">Balance After</th>
+                      <th scope="col" class="text-right" data-i18n="history.colSummary">Summary</th>
                     </tr>
                   </thead>
                   <tbody id="history-tbody"></tbody>
                 </table>
-                <div class="empty-note" id="history-empty" hidden>No matching transactions found.</div>
+                <div class="empty-note" id="history-empty" data-i18n="history.empty" hidden>No matching transactions found.</div>
               </div>
             </div>
           </section>
@@ -1341,6 +1338,39 @@
 
               <div class="change-pin-center">
                 <div class="change-pin-card">
+                  <input
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="4"
+                    autocomplete="one-time-code"
+                    class="sr-only cp-native-input"
+                    id="cp-native-current"
+                    data-cp-input="current"
+                    aria-label="Current 4-Digit PIN"
+                  >
+                  <input
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="4"
+                    autocomplete="one-time-code"
+                    class="sr-only cp-native-input"
+                    id="cp-native-next"
+                    data-cp-input="next"
+                    aria-label="New 4-Digit PIN"
+                  >
+                  <input
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="4"
+                    autocomplete="one-time-code"
+                    class="sr-only cp-native-input"
+                    id="cp-native-confirm"
+                    data-cp-input="confirm"
+                    aria-label="Confirm New 4-Digit PIN"
+                  >
                   <div class="cp-fields" id="cp-fields">
                     <button type="button" class="cp-row is-focused" data-cp-field="current">
                       <span class="cp-row__label" data-i18n="changePin.current">Current 4-Digit PIN</span>
@@ -1397,18 +1427,18 @@
           <section class="screen screen--status" id="screen-hw-processing" data-screen-id="hw-processing" aria-label="Processing Transaction" hidden>
             <div class="status-center">
               <div class="spinner-ring" aria-hidden="true"></div>
-              <h1 class="status-headline" id="hw-proc-title">Processing your transaction...</h1>
-              <p class="status-sub">Please wait.</p>
+              <h1 class="status-headline" id="hw-proc-title" data-i18n="hw.procDefault">Processing your transaction...</h1>
+              <p class="status-sub" data-i18n="hw.pleaseWait">Please wait.</p>
             </div>
           </section>
 
           <section class="screen screen--status" id="screen-hw-receipt-choice" data-screen-id="hw-receipt-choice" aria-label="Receipt Choice" hidden>
             <div class="choice-center">
-              <h1 class="status-headline">Would you like a printed receipt?</h1>
+              <h1 class="status-headline" data-i18n="hw.rcptTitle">Would you like a printed receipt?</h1>
               <p class="status-sub tabular-nums" id="hw-receipt-timer-note">Automatically selecting NO in 12s</p>
               <div class="choice-grid">
-                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-receipt-no">NO</button>
-                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-receipt-yes">YES</button>
+                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-receipt-no" data-i18n="common.no">NO</button>
+                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-receipt-yes" data-i18n="common.yes">YES</button>
               </div>
             </div>
           </section>
@@ -1421,7 +1451,7 @@
                 <line x1="44" y1="82" x2="108" y2="82" stroke="#F3F6F5" stroke-width="3" stroke-linecap="round"/>
                 <path d="M90 22V6M80 14L90 4L100 14" stroke="#0A5434" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h1 class="hardware-headline" id="hw-card-headline">PLEASE TAKE YOUR CARD</h1>
+              <h1 class="hardware-headline" id="hw-card-headline" data-i18n="hw.takeCardTitle">PLEASE TAKE YOUR CARD</h1>
               <p class="status-sub" id="hw-card-sub">Collect your card before cash is dispensed.</p>
               <div class="countdown-meter">
                 <div class="countdown-meter__track" aria-hidden="true">
@@ -1435,8 +1465,8 @@
 
           <section class="screen screen--status" id="screen-hw-counting" data-screen-id="hw-counting" aria-label="Dispensing Cash" hidden>
             <div class="status-center">
-              <h1 class="status-headline">Dispensing cash...</h1>
-              <p class="status-sub">Please wait.</p>
+              <h1 class="status-headline" data-i18n="hw.dispensingTitle">Dispensing cash...</h1>
+              <p class="status-sub" data-i18n="hw.pleaseWait">Please wait.</p>
               <div class="linear-bar linear-bar--wide" aria-hidden="true">
                 <div class="linear-bar__fill" id="hw-count-bar"></div>
               </div>
@@ -1464,7 +1494,7 @@
                 <path d="M90 95V113M80 105L90 115L100 105" stroke="#0A5434" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <div class="cash-dispensed-amount tabular-nums" id="hw-cash-total">₱0.00</div>
-              <h1 class="hardware-headline" id="hw-cash-headline">PLEASE TAKE YOUR CASH</h1>
+              <h1 class="hardware-headline" id="hw-cash-headline" data-i18n="hw.takeCashTitle">PLEASE TAKE YOUR CASH</h1>
               <p class="status-sub tabular-nums" id="hw-cash-notes">4 × ₱1,000</p>
               <div class="countdown-meter">
                 <div class="countdown-meter__track" aria-hidden="true">
@@ -1472,7 +1502,7 @@
                 </div>
                 <span class="countdown-meter__secs tabular-nums" id="hw-cash-secs">30s</span>
               </div>
-              <button type="button" class="btn btn--primary btn--xl" id="btn-hw-took-cash">Take Cash</button>
+              <button type="button" class="btn btn--primary btn--xl" id="btn-hw-took-cash" data-i18n="hw.takeCashBtn">Take Cash</button>
             </div>
           </section>
 
@@ -1480,8 +1510,8 @@
             <div class="slip-stage">
               <div class="slip-printing" id="hw-slip-printing" hidden>
                 <div class="spinner-ring" aria-hidden="true"></div>
-                <h1 class="status-headline">Printing receipt...</h1>
-                <p class="status-sub">Please wait.</p>
+                <h1 class="status-headline" data-i18n="hw.printingTitle">Printing receipt...</h1>
+                <p class="status-sub" data-i18n="hw.pleaseWait">Please wait.</p>
               </div>
 
               <div class="slip-view" id="hw-slip-view" hidden>
@@ -1493,13 +1523,13 @@
                   <div class="thermal-slip__rule"></div>
                   <dl class="thermal-slip__dl" id="thermal-slip-dl"></dl>
                   <div class="thermal-slip__rule"></div>
-                  <p class="thermal-slip__hotline">24-HR HOTLINE: (02) 8888-7200<br>THANK YOU FOR BANKING WITH US</p>
+                  <p class="thermal-slip__hotline"><span data-i18n="hw.slipHotline1">24-HR HOTLINE: (02) 8888-7200</span><br><span data-i18n="hw.slipHotline2">THANK YOU FOR BANKING WITH US</span></p>
                 </article>
 
                 <div class="slip-side">
-                  <h1 class="screen-title" id="slip-side-title">Receipt Printed</h1>
-                  <p class="screen-subtitle" id="slip-side-sub">Please collect your thermal slip.</p>
-                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-hw-slip-done">Continue</button>
+                  <h1 class="screen-title" id="slip-side-title" data-i18n="hw.slipTitle">Receipt Printed</h1>
+                  <p class="screen-subtitle" id="slip-side-sub" data-i18n="hw.slipSub">Thermal slip generated on terminal.</p>
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-hw-slip-done" data-i18n="common.continue">Continue</button>
                 </div>
               </div>
             </div>
@@ -1507,11 +1537,11 @@
 
           <section class="screen screen--status" id="screen-hw-another" data-screen-id="hw-another" aria-label="Another Transaction" hidden>
             <div class="choice-center">
-              <h1 class="status-headline">Would you like another transaction?</h1>
-              <p class="status-sub">Select YES to return to the Main Menu, or NO to collect your card.</p>
+              <h1 class="status-headline" data-i18n="hw.anotherTitle">Would you like another transaction?</h1>
+              <p class="status-sub" data-i18n="hw.anotherSub">Select YES to return to the Main Menu, or NO to collect your card.</p>
               <div class="choice-grid">
-                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-another-no">NO</button>
-                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-another-yes">YES</button>
+                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-another-no" data-i18n="common.no">NO</button>
+                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-another-yes" data-i18n="common.yes">YES</button>
               </div>
             </div>
           </section>
@@ -1523,7 +1553,7 @@
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </div>
-              <h1 class="status-headline" id="hw-farewell-title">Thank you for banking with Quantum Bank.</h1>
+              <h1 class="status-headline" id="hw-farewell-title" data-i18n="hw.farewellTitle">Thank you for banking with Quantum Bank.</h1>
               <p class="status-sub farewell-tagline" id="hw-farewell-sub">THE FUTURE OF FINANCE</p>
             </div>
           </section>
@@ -1533,15 +1563,15 @@
         <!-- Inactivity timeout modal -->
         <div class="idle-modal-overlay" id="idle-timeout-modal" role="dialog" aria-modal="true" aria-labelledby="idle-modal-title" data-open="false" hidden>
           <div class="idle-modal">
-            <h2 class="idle-modal__title" id="idle-modal-title">Do you need more time?</h2>
-            <p class="idle-modal__sub">Your session will end and return your card automatically.</p>
+            <h2 class="idle-modal__title" id="idle-modal-title" data-i18n="idle.title">Do you need more time?</h2>
+            <p class="idle-modal__sub" data-i18n="idle.sub">Your session will end and return your card automatically.</p>
             <div class="idle-modal__secs tabular-nums" id="idle-modal-secs">15s</div>
             <div class="countdown-meter__track" aria-hidden="true">
               <div class="countdown-meter__fill" id="idle-modal-bar"></div>
             </div>
             <div class="idle-modal__btns">
-              <button type="button" class="btn btn--danger-outline btn--xl" id="btn-idle-no">NO, RETURN CARD</button>
-              <button type="button" class="btn btn--primary btn--xl" id="btn-idle-yes">YES, CONTINUE</button>
+              <button type="button" class="btn btn--danger-outline btn--xl" id="btn-idle-no" data-i18n="idle.no">NO, RETURN CARD</button>
+              <button type="button" class="btn btn--primary btn--xl" id="btn-idle-yes" data-i18n="idle.yes">YES, CONTINUE</button>
             </div>
           </div>
         </div>

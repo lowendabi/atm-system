@@ -2555,6 +2555,7 @@ html[data-screen="attract"] .atm-stage {
 }
 
 .change-pin-card {
+  position: relative;
   width: 100%;
   max-width: 760px;
   background-color: var(--bg-surface);
@@ -2565,6 +2566,13 @@ html[data-screen="attract"] .atm-stage {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.cp-native-input {
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  caret-color: transparent;
 }
 
 .cp-fields {

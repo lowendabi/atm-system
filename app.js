@@ -6,8 +6,8 @@
     DATA_MODE: 'localStorage', // Change to 'sqlServerApi' for backend REST integration
     API_BASE_URL: '/api/v1',
     STORAGE_KEY: 'quantum_bank_atm_state_v3',
-    TERMINAL_ID: '5628482',
-    LOCATION: 'BGC TAGUIG',
+    TERMINAL_ID: '1925916',
+    LOCATION: 'SM MOA',
     MAX_PIN_ATTEMPTS: 3,
 
     // Hardware timings (ms)
@@ -139,23 +139,33 @@
 
   // Philippine billers
   const PH_BILLERS = Object.freeze([
-    { id: 'meralco', name: 'Meralco', short: 'Meralco', category: 'utilities', logoPath: 'assets/logos/meralco.svg', refLabel: 'Customer Account Number (CAN)', minLen: 10, maxLen: 10, fee: 0, note: 'Posts within 24 hours' },
-    { id: 'maynilad', name: 'Maynilad', short: 'Maynilad', category: 'utilities', logoPath: 'assets/logos/maynilad.svg', refLabel: 'Contract Account Number', minLen: 8, maxLen: 8, fee: 0, note: 'Posts next banking day' },
-    { id: 'manila-water', name: 'Manila Water', short: 'MWCI', category: 'utilities', logoPath: 'assets/logos/manila-water.svg', refLabel: 'Contract Account Number', minLen: 8, maxLen: 8, fee: 0, note: 'Posts next banking day' },
-    { id: 'pldt', name: 'PLDT', short: 'PLDT', category: 'telecom', logoPath: 'assets/logos/pldt.svg', refLabel: 'PLDT Account Number', minLen: 10, maxLen: 10, fee: 0, note: 'Real-time posting' },
-    { id: 'globe', name: 'Globe Telecom', short: 'Globe', category: 'telecom', logoPath: 'assets/logos/globe.svg', refLabel: 'Globe Account / Mobile Number', minLen: 9, maxLen: 11, fee: 0, note: 'Real-time posting' },
-    { id: 'converge-ict', name: 'Converge ICT', short: 'Converge', category: 'telecom', logoPath: 'assets/logos/converge-ict.svg', refLabel: 'Converge Account Number', minLen: 10, maxLen: 13, fee: 0, note: 'Posts within 24 hours' },
-    { id: 'sss', name: 'SSS', short: 'SSS', category: 'government', logoPath: 'assets/logos/sss.svg', refLabel: 'Payment Reference Number (PRN)', minLen: 10, maxLen: 16, alphanumeric: true, fee: 10, note: 'Real-time PRN posting · ₱10 fee' },
-    { id: 'pag-ibig', name: 'Pag-IBIG Fund', short: 'Pag-IBIG', category: 'government', logoPath: 'assets/logos/pag-ibig.svg', refLabel: 'Pag-IBIG MID / RTN Number', minLen: 12, maxLen: 12, fee: 5, note: 'Posts in 2 banking days · ₱5 fee' },
-    { id: 'philhealth', name: 'PhilHealth', short: 'PhilHealth', category: 'government', logoPath: 'assets/logos/philhealth.svg', refLabel: 'PhilHealth PIN / SPA', minLen: 12, maxLen: 14, fee: 5, note: 'Posts in 2 banking days · ₱5 fee' }
+    { id: 'meralco', name: 'Meralco', short: 'Meralco', category: 'utilities', logoPath: 'assets/logos/meralco.svg', refLabel: 'Customer Account Number (CAN)', minLen: 10, maxLen: 10, fee: 0, noteKey: 'bills.note24h' },
+    { id: 'maynilad', name: 'Maynilad', short: 'Maynilad', category: 'utilities', logoPath: 'assets/logos/maynilad.svg', refLabel: 'Contract Account Number', minLen: 8, maxLen: 8, fee: 0, noteKey: 'bills.noteNextDay' },
+    { id: 'manila-water', name: 'Manila Water', short: 'MWCI', category: 'utilities', logoPath: 'assets/logos/manila-water.svg', refLabel: 'Contract Account Number', minLen: 8, maxLen: 8, fee: 0, noteKey: 'bills.noteNextDay' },
+    { id: 'pldt', name: 'PLDT', short: 'PLDT', category: 'telecom', logoPath: 'assets/logos/pldt.svg', refLabel: 'PLDT Account Number', minLen: 10, maxLen: 10, fee: 0, noteKey: 'bills.noteRealtime' },
+    { id: 'globe', name: 'Globe Telecom', short: 'Globe', category: 'telecom', logoPath: 'assets/logos/globe.svg', refLabel: 'Globe Account / Mobile Number', minLen: 9, maxLen: 11, fee: 0, noteKey: 'bills.noteRealtime' },
+    { id: 'converge-ict', name: 'Converge ICT', short: 'Converge', category: 'telecom', logoPath: 'assets/logos/converge-ict.svg', refLabel: 'Converge Account Number', minLen: 10, maxLen: 13, fee: 0, noteKey: 'bills.note24h' },
+    { id: 'sss', name: 'SSS', short: 'SSS', category: 'government', logoPath: 'assets/logos/sss.svg', refLabel: 'Payment Reference Number (PRN)', minLen: 10, maxLen: 16, alphanumeric: true, fee: 10, noteKey: 'bills.noteRealtimePrn' },
+    { id: 'pag-ibig', name: 'Pag-IBIG Fund', short: 'Pag-IBIG', category: 'government', logoPath: 'assets/logos/pag-ibig.svg', refLabel: 'Pag-IBIG MID / RTN Number', minLen: 12, maxLen: 12, fee: 5, noteKey: 'bills.note2DaysFee5' },
+    { id: 'philhealth', name: 'PhilHealth', short: 'PhilHealth', category: 'government', logoPath: 'assets/logos/philhealth.svg', refLabel: 'PhilHealth PIN / SPA', minLen: 12, maxLen: 14, fee: 5, noteKey: 'bills.note2DaysFee5' }
   ]);
+
+  const MONTHS_SHORT = Object.freeze({
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    fil: ['Ene', 'Peb', 'Mar', 'Abr', 'May', 'Hun', 'Hul', 'Ago', 'Set', 'Okt', 'Nob', 'Dis']
+  });
 
   // Bilingual UI strings (EN / FIL)
   const I18N = {
     en: {
       'a11y.skip': 'Skip to ATM screen',
+      'cardRead.title': 'Reading your card...',
+      'cardRead.sub': 'Please do not remove your card.',
       'pin.title': 'Enter your 4-digit PIN using the physical keypad.',
       'pin.cover': 'Always cover the keypad with your hand.',
+      'pin.attempts': '{rem} of {max} attempts remaining',
+      'pin.errWrong': 'Incorrect PIN. {rem} attempt(s) remaining.',
+      'pin.ariaDigits': '{count} of 4 PIN digits entered',
       'pin.blockedTitle': 'Card Temporarily Blocked',
       'pin.blockedDesc': 'Three consecutive incorrect PIN entries were detected. For your protection, this card has been temporarily blocked. Please call our 24-hour hotline at (02) 8888-7200 or visit any Quantum Bank branch.',
       'pin.returnHome': 'Return to Home',
@@ -173,25 +183,182 @@
       'common.clear': 'Clear',
       'common.continue': 'Continue',
       'common.cancel': 'Cancel',
+      'common.back': 'Back',
+      'common.yes': 'YES',
+      'common.no': 'NO',
+      'privacy.show': 'Show',
+      'privacy.hide': 'Hide',
       'withdraw.title': 'Withdraw Cash',
       'withdraw.subtitle': 'Multiples of ₱100 · Max ₱20,000 per withdrawal · Max 40 bills · ₱50,000 daily limit.',
       'withdraw.other': 'Other Amount',
       'withdraw.customLabel': 'Other Amount (PHP)',
+      'withdraw.noteMix': 'Note Mix:',
+      'withdraw.mixStandard': 'Standard (₱1,000 / ₱500 / ₱100)',
+      'withdraw.mixSmall': 'Small Bills (₱500 / ₱100)',
       'withdraw.amount': 'Withdrawal Amount',
       'withdraw.bills': 'Estimated Bills',
+      'withdraw.dispensedNotes': 'Dispensed Notes',
       'withdraw.dailyLeft': 'Remaining Daily Limit',
       'withdraw.acquirerFee': 'BSP Acquirer Fee',
+      'withdraw.feeOnUs': '₱0.00 (On-Us)',
+      'withdraw.billsCount': '{text} ({bills} / 40 bills)',
+      'withdraw.notesSummary': '{text} ({bills} bills)',
+      'withdraw.errMultiple': 'Withdrawal amount must be in multiples of ₱100.',
+      'withdraw.errSingleMax': 'Maximum {max} per single ATM withdrawal.',
+      'withdraw.errMaxBills': 'Exceeds {max}-bill dispenser limit ({bills} bills). Switch to Standard Mix or lower amount.',
+      'withdraw.errDailyLeft': 'Exceeds remaining daily ATM withdrawal limit ({left}).',
+      'withdraw.errInsufficient': 'Insufficient available balance for this withdrawal.',
       'withdraw.confirmTitle': 'Confirm Cash Withdrawal',
+      'withdraw.feeDiscTitle': 'BSP Acquirer Fee Disclosure',
+      'withdraw.feeDiscCopy': 'On-Us Quantum Bank ATM transaction — ₱0.00 acquirer fee applies.',
       'withdraw.totalDebit': 'Total Debit',
       'withdraw.proceed': 'Proceed with Withdrawal',
       'cam.title': 'Deposit Cash',
       'cam.reminder': 'Insert flat, unfolded ₱100, ₱500, or ₱1,000 bills (max 100 bills). Remove clips or staples. This machine does not dispense change — please insert the exact amount.',
       'cam.destAcct': 'Destination Account',
       'cam.addNotes': 'Insert Bills into Cash Bin',
+      'cam.bills1000': '₱1,000 Bills',
+      'cam.bills500': '₱500 Bills',
+      'cam.bills100': '₱100 Bills',
+      'cam.billsInBin': 'Bills in Bin',
+      'cam.billsInBinVal': '{count} / {max} bills',
+      'cam.estimatedTotal': 'Estimated Total',
+      'cam.dailyLeft': 'Daily Deposit Limit Left',
+      'cam.quickBundles': 'Quick Bundles',
+      'cam.clearBin': 'Clear Bin',
+      'cam.closeCount': 'Close Bin & Count Notes',
+      'cam.errMaxBills': 'Maximum {max} bills accepted per deposit.',
+      'cam.errDailyLeft': 'Exceeds remaining daily cash deposit limit ({left}).',
+      'cam.countingTitle': 'Counting and verifying notes...',
+      'cam.countingSub': 'Please wait while the cash acceptor checks each bill.',
+      'cam.verifyTitle': 'Verified Cash Deposit Summary',
+      'cam.totalVerified': 'Total Notes Verified',
+      'cam.billCount': '{count} bill(s)',
+      'cam.totalDepositTo': 'Total Deposit to',
+      'cam.returnCancel': 'Return Cash / Cancel',
+      'cam.addCash': 'Add Cash',
+      'cam.confirmDeposit': 'Confirm Deposit',
+      'cam.toastReturned': 'Cash returned from deposit bin.',
       'transfer.title': 'Fund Transfer',
+      'transfer.subtitle': 'Quantum Internal (₱0 fee, instant), InstaPay (24/7 real-time, max ₱50,000), or PESONet (10 AM / 1 PM / 4 PM PHT).',
+      'transfer.searchPlaceholder': 'Search Quantum Bank, PH banks & e-wallets...',
+      'transfer.filterAll': 'All (16)',
+      'transfer.filterBanks': 'Banks',
+      'transfer.filterEwallets': 'E-Wallets',
+      'transfer.noMatch': 'No matching Philippine bank or e-wallet.',
+      'transfer.fromAcct': 'From Account',
+      'transfer.paymentRail': 'Payment Rail',
+      'transfer.pillOnUs': 'On-Us Instant',
+      'transfer.metaInternal': 'Fee ₱0.00 · Limit ₱500,000 · Instant on-us credit',
+      'transfer.metaInstapay': 'Fee ₱15.00 · Limit ₱50,000',
+      'transfer.pillBatch': 'Batch',
+      'transfer.metaPesonet': 'Fee ₱0.00 · 10A/1P/4P PHT',
+      'transfer.recipientAcct': 'Recipient Account',
+      'transfer.recipientName': 'Recipient Name',
+      'transfer.amountLabel': 'Amount (PHP)',
+      'transfer.refNote': 'Reference Note',
+      'transfer.optionalPlaceholder': 'Optional',
+      'transfer.reviewBtn': 'Validate Payee & Review',
+      'transfer.digitsPlaceholder': '{n} digits',
+      'transfer.digitsRangePlaceholder': '{min}–{max} digits',
+      'transfer.errDigits': '{inst} requires {len} digits.',
+      'transfer.errSameAcct': 'Source and recipient accounts cannot be the same.',
+      'transfer.errRecName': 'Enter the recipient name.',
+      'transfer.errAmount': 'Enter a valid PHP transfer amount.',
+      'transfer.errLimit': 'Exceeds {rail} per-transaction limit ({limit}).',
+      'transfer.errInsufficient': 'Insufficient balance (need {need}).',
+      'transfer.confirmTitle': 'Confirm Fund Transfer',
+      'transfer.railInstant': 'Instant',
+      'transfer.railRealTime': 'Real-Time',
+      'transfer.railBatch': 'Batch',
+      'transfer.settleInternal': 'Instant on-us credit',
+      'transfer.settleInstapay': '24/7 Real-Time (<20 seconds)',
+      'transfer.settlePesonet': 'Banking days batch: 10:00 AM / 1:00 PM / 4:00 PM PHT',
+      'transfer.payeeTitleInternal': 'Quantum Bank Account Verification',
+      'transfer.payeeTitleExternal': 'Payee Validation Readiness (PNPI / InstaPay Mar 1, 2027)',
+      'transfer.payeeChecking': 'Checking {inst} recipient account...',
+      'transfer.payeeVerifiedInternal': 'Quantum Bank account verified ({acct}).',
+      'transfer.payeeFormatInternal': 'Quantum Bank account format verified via Quantum Internal.',
+      'transfer.payeeFormatExternal': '{inst} directory format verified via {rail}.',
+      'transfer.lblFrom': 'From Account',
+      'transfer.lblInstitution': 'Receiving Institution',
+      'transfer.lblRecNum': 'Recipient Number',
+      'transfer.lblRecName': 'Recipient Name',
+      'transfer.lblAmount': 'Transfer Amount',
+      'transfer.lblFee': 'Rail Fee',
+      'transfer.lblSettlement': 'Clearing / Settlement',
+      'transfer.lblTotal': 'Total Debit',
+      'transfer.authorizeBtn': 'Authorize Transfer',
       'bills.title': 'Pay Bills',
+      'bills.subtitle': 'Utilities, telecom, and Philippine government agencies.',
+      'bills.searchPlaceholder': 'Search Meralco, PLDT, SSS, Pag-IBIG...',
+      'bills.filterAll': 'All (9)',
+      'bills.filterUtilities': 'Utilities',
+      'bills.filterTelecom': 'Telecom',
+      'bills.filterGov': 'Government',
+      'bills.noMatch': 'No matching biller.',
+      'bills.catUtilities': 'Utilities',
+      'bills.catTelecom': 'Telecom',
+      'bills.catGovernment': 'Government',
+      'bills.note24h': 'Posts within 24 hours',
+      'bills.noteNextDay': 'Posts next banking day',
+      'bills.noteRealtime': 'Real-time posting',
+      'bills.noteRealtimePrn': 'Real-time PRN posting · ₱10 fee',
+      'bills.note2DaysFee5': 'Posts in 2 banking days · ₱5 fee',
+      'bills.payFrom': 'Pay From Account',
+      'bills.memberName': 'Account / Member Name',
+      'bills.amountLabel': 'Amount (PHP)',
+      'bills.convFee': 'Convenience Fee',
+      'bills.reviewBtn': 'Review Bill Payment',
+      'bills.errRefDigits': '{biller} requires {len} digits.',
+      'bills.errRefChars': '{biller} requires {len} characters.',
+      'bills.errSub': 'Enter the account or member name.',
+      'bills.errAmount': 'Enter a valid PHP bill amount.',
+      'bills.errInsufficient': 'Insufficient balance (need {need}).',
+      'bills.confirmTitle': 'Confirm Bill Payment',
+      'bills.lblBiller': 'Biller',
+      'bills.lblRef': 'Reference',
+      'bills.lblMember': 'Member / Account Holder',
+      'bills.lblSource': 'Source Account',
+      'bills.lblAmount': 'Bill Amount',
+      'bills.lblFee': 'Convenience Fee',
+      'bills.lblTotal': 'Total Debit',
+      'bills.payNowBtn': 'Pay Bill Now',
       'balance.title': 'Balance Inquiry',
+      'balance.subtitle': 'Available and ledger PHP balances across your Quantum Bank accounts.',
+      'balance.available': 'Available Balance',
+      'balance.ledger': 'Ledger Balance',
+      'balance.atmLimitLeft': 'ATM Limit Left',
+      'balance.instapayLimitLeft': 'InstaPay Limit Left',
+      'balance.statusActive': 'Active',
+      'balance.ecoNote': 'No paper receipt is printed for on-screen balance inquiry unless requested.',
+      'balance.requestSlip': 'Request Balance Slip',
       'history.title': 'Transaction History',
+      'history.subtitle': 'Select any row to inspect its thermal receipt summary.',
+      'history.filterAll': 'All',
+      'history.filterWithdraw': 'Withdraw',
+      'history.filterDeposit': 'Deposit',
+      'history.filterTransfer': 'Transfer',
+      'history.filterBills': 'Bills',
+      'history.allAccounts': 'All Accounts',
+      'history.sortNewest': 'Newest First',
+      'history.sortOldest': 'Oldest First',
+      'history.sortHighest': 'Highest Amount',
+      'history.sortLowest': 'Lowest Amount',
+      'history.searchPlaceholder': 'Search ref, bank, biller...',
+      'history.colDate': 'Date & Time',
+      'history.colRef': 'Reference ID',
+      'history.colDesc': 'Description',
+      'history.colType': 'Type',
+      'history.colAmount': 'Amount',
+      'history.colBalAfter': 'Balance After',
+      'history.colSummary': 'Summary',
+      'history.viewBtn': 'View',
+      'history.empty': 'No matching transactions found.',
+      'history.typeWithdraw': 'WITHDRAW',
+      'history.typeDeposit': 'DEPOSIT',
+      'history.typeTransfer': 'TRANSFER',
+      'history.typeBill': 'BILL',
       'changePin.title': 'Change PIN',
       'changePin.subtitle': 'Enter your current PIN and choose a new 4-digit PIN using the physical keypad.',
       'changePin.current': 'Current 4-Digit PIN',
@@ -200,53 +367,264 @@
       'changePin.submit': 'Update PIN',
       'changePin.updating': 'Updating your PIN...',
       'changePin.success': 'PIN updated successfully.',
+      'changePin.ariaDigits': '{count} of 4 digits entered',
       'changePin.errIncomplete': 'Please complete all three 4-digit PIN fields.',
       'changePin.errCurrent': 'Current PIN is incorrect.',
       'changePin.errSame': 'New PIN must be different from your current PIN.',
       'changePin.errMismatch': 'New PIN and confirmation do not match.',
       'changePin.errInUse': 'That PIN is unavailable. Please choose a different 4-digit PIN.',
-      'hw.cardPrompt': 'Click anywhere on the screen once you have removed your card.'
+      'hw.procDefault': 'Processing your transaction...',
+      'hw.procDeposit': 'Crediting cash deposit...',
+      'hw.procTransfer': 'Processing transfer...',
+      'hw.procBill': 'Processing bill payment...',
+      'hw.pleaseWait': 'Please wait.',
+      'hw.rcptTitle': 'Would you like a printed receipt?',
+      'hw.rcptTimer': 'Automatically selecting NO in {secs}s',
+      'hw.takeCardTitle': 'PLEASE TAKE YOUR CARD',
+      'hw.takeCardBeforeCash': 'Collect your card before cash is dispensed.',
+      'hw.takeCardExit': 'Please remove your card to finish your session.',
+      'hw.takeCardUrgent': 'Please take your card immediately — warning tone active!',
+      'hw.cardPrompt': 'Click anywhere on the screen once you have removed your card.',
+      'hw.cardRetainedTitle': 'Card retained for your security',
+      'hw.cardRetainedSub': 'Withdrawal aborted and reversed. Please call (02) 8888-7200 or visit any Quantum Bank branch.',
+      'hw.dispensingTitle': 'Dispensing cash...',
+      'hw.dispensingBillSingle': '{text} (1 bill)',
+      'hw.dispensingBills': '{text} ({bills} bills)',
+      'hw.takeCashTitle': 'PLEASE TAKE YOUR CASH',
+      'hw.takeCashUrgent': 'Please take your cash immediately before retraction!',
+      'hw.takeCashBtn': 'Take Cash',
+      'hw.cashRetractedTitle': 'Uncollected cash retracted into terminal safe for your protection',
+      'hw.cashRetractedSub': 'Reference {ref} logged. Contact (02) 8888-7200 for account reconciliation.',
+      'hw.printingTitle': 'Printing receipt...',
+      'hw.slipTitle': 'Receipt Printed',
+      'hw.slipSub': 'Thermal slip generated on terminal.',
+      'hw.slipHistoryTitle': 'Transaction Slip Summary',
+      'hw.slipHistorySub': 'Read-only thermal slip summary from ledger.',
+      'hw.slipBackHistory': 'Back to History',
+      'hw.slipHotline1': '24-HR HOTLINE: (02) 8888-7200',
+      'hw.slipHotline2': 'THANK YOU FOR BANKING WITH US',
+      'slip.date': 'DATE',
+      'slip.time': 'TIME',
+      'slip.location': 'LOCATION',
+      'slip.tid': 'TERMINAL ID',
+      'slip.receiptNo': 'RECEIPT NO.',
+      'slip.cardNo': 'CARD NO.',
+      'slip.txnType': 'TXN TYPE',
+      'slip.rail': 'RAIL / CH.',
+      'slip.details': 'DETAILS',
+      'slip.amount': 'AMOUNT',
+      'slip.fee': 'FEE',
+      'slip.availBal': 'AVAIL. BAL.',
+      'hw.anotherTitle': 'Would you like another transaction?',
+      'hw.anotherSub': 'Select YES to return to the Main Menu, or NO to collect your card.',
+      'hw.farewellTitle': 'Thank you for banking with Quantum Bank.',
+      'idle.title': 'Do you need more time?',
+      'idle.sub': 'Your session will end and return your card automatically.',
+      'idle.no': 'NO, RETURN CARD',
+      'idle.yes': 'YES, CONTINUE'
     },
     fil: {
       'a11y.skip': 'Lumaktaw sa ATM screen',
+      'cardRead.title': 'Binabasa ang iyong card...',
+      'cardRead.sub': 'Huwag munang alisin ang iyong card.',
       'pin.title': 'Ilagay ang iyong 4-digit PIN gamit ang pisikal na keypad.',
       'pin.cover': 'Laging takpan ng kamay ang keypad.',
+      'pin.attempts': '{rem} sa {max} natitirang pagsubok',
+      'pin.errWrong': 'Maling PIN. {rem} pagsubok na lang.',
+      'pin.ariaDigits': '{count} sa 4 na digit ng PIN ang nailagay',
       'pin.blockedTitle': 'Pansamantalang Na-block ang Card',
       'pin.blockedDesc': 'Tatlong sunod-sunod na maling PIN ang nailagay. Para sa iyong seguridad, pansamantalang na-block ang card. Tumawag sa 24-hour hotline (02) 8888-7200 o bumisita sa branch.',
       'pin.returnHome': 'Bumalik sa Simula',
       'menu.title': 'Pumili ng Transaksyon',
-      'menu.withdraw': 'Mag-withdraw ng Cash',
-      'menu.deposit': 'Mag-deposit ng Cash',
+      'menu.withdraw': 'Mag-withdraw ng Pera',
+      'menu.deposit': 'Mag-deposit ng Pera',
       'menu.balance': 'Tingnan ang Balanse',
       'menu.transfer': 'Magpadala ng Pera',
       'menu.bills': 'Magbayad ng Bills',
       'menu.history': 'Kasaysayan ng Transaksyon',
       'menu.changePin': 'Palitan ang PIN',
-      'menu.exit': 'Lumabas / Kunin ang Card',
+      'menu.exit': 'Umalis / Kunin ang Card',
       'common.mainMenu': 'Pangunahing Menu',
       'common.account': 'Account',
       'common.clear': 'Burahin',
       'common.continue': 'Magpatuloy',
       'common.cancel': 'Kanselahin',
-      'withdraw.title': 'Mag-withdraw ng Cash',
+      'common.back': 'Bumalik',
+      'common.yes': 'OO',
+      'common.no': 'HINDI',
+      'privacy.show': 'Ipakita',
+      'privacy.hide': 'Itago',
+      'withdraw.title': 'Mag-withdraw ng Pera',
       'withdraw.subtitle': 'Multiple ng ₱100 · Max ₱20,000 bawat withdraw · Max 40 papel · ₱50,000 arawang limit.',
       'withdraw.other': 'Ibang Halaga',
       'withdraw.customLabel': 'Ibang Halaga (PHP)',
+      'withdraw.noteMix': 'Uri ng Papel:',
+      'withdraw.mixStandard': 'Karaniwan (₱1,000 / ₱500 / ₱100)',
+      'withdraw.mixSmall': 'Maliliit na Papel (₱500 / ₱100)',
       'withdraw.amount': 'Halagang Iwi-withdraw',
       'withdraw.bills': 'Bilang ng Perang Papel',
+      'withdraw.dispensedNotes': 'Ilalabas na Perang Papel',
       'withdraw.dailyLeft': 'Natitirang Arawang Limit',
       'withdraw.acquirerFee': 'BSP Acquirer Fee',
-      'withdraw.confirmTitle': 'Kumpirmahin ang Cash Withdrawal',
+      'withdraw.feeOnUs': '₱0.00 (On-Us)',
+      'withdraw.billsCount': '{text} ({bills} / 40 papel)',
+      'withdraw.notesSummary': '{text} ({bills} papel)',
+      'withdraw.errMultiple': 'Ang halaga ng withdrawal ay dapat multiple ng ₱100.',
+      'withdraw.errSingleMax': 'Maximum na {max} bawat ATM withdrawal.',
+      'withdraw.errMaxBills': 'Lagpas sa {max}-papel na limit ({bills} papel). Lumipat sa Karaniwan o babaan ang halaga.',
+      'withdraw.errDailyLeft': 'Lagpas sa natitirang arawang ATM withdrawal limit ({left}).',
+      'withdraw.errInsufficient': 'Hindi sapat ang magagamit na balanse para sa withdrawal na ito.',
+      'withdraw.confirmTitle': 'Kumpirmahin ang Withdrawal',
+      'withdraw.feeDiscTitle': 'Pahayag sa BSP Acquirer Fee',
+      'withdraw.feeDiscCopy': 'On-Us na transaksyon sa Quantum Bank ATM — ₱0.00 ang acquirer fee.',
       'withdraw.totalDebit': 'Kabuuang Ibawas',
       'withdraw.proceed': 'Ituloy ang Withdrawal',
-      'cam.title': 'Mag-deposit ng Cash',
+      'cam.title': 'Mag-deposit ng Pera',
       'cam.reminder': 'Maglagay ng patag na ₱100, ₱500, o ₱1,000 na papel (max 100 papel). Alisin ang clip o staple. Hindi nagsusukli ang makina — ilagay ang eksaktong halaga.',
       'cam.destAcct': 'Paglalagyan na Account',
       'cam.addNotes': 'Maglagay ng Perang Papel sa Cash Bin',
+      'cam.bills1000': '₱1,000 na Papel',
+      'cam.bills500': '₱500 na Papel',
+      'cam.bills100': '₱100 na Papel',
+      'cam.billsInBin': 'Mga Papel sa Bin',
+      'cam.billsInBinVal': '{count} / {max} papel',
+      'cam.estimatedTotal': 'Tinatayang Kabuuan',
+      'cam.dailyLeft': 'Natitirang Arawang Deposit Limit',
+      'cam.quickBundles': 'Mabilisang Halaga',
+      'cam.clearBin': 'Linisin ang Bin',
+      'cam.closeCount': 'Isara at Bilangin ang Papel',
+      'cam.errMaxBills': 'Maximum na {max} papel lamang bawat deposit.',
+      'cam.errDailyLeft': 'Lagpas sa natitirang arawang deposit limit ({left}).',
+      'cam.countingTitle': 'Binibilang at sinusuri ang mga papel...',
+      'cam.countingSub': 'Maghintay habang sinusuri ng makina ang bawat perang papel.',
+      'cam.verifyTitle': 'Buod ng Naberipikang Cash Deposit',
+      'cam.totalVerified': 'Kabuuang Naberipikang Papel',
+      'cam.billCount': '{count} papel',
+      'cam.totalDepositTo': 'Kabuuang Deposit sa',
+      'cam.returnCancel': 'Ibalik ang Pera / Kanselahin',
+      'cam.addCash': 'Magdagdag ng Pera',
+      'cam.confirmDeposit': 'Kumpirmahin ang Deposit',
+      'cam.toastReturned': 'Ibinalik ang pera mula sa deposit bin.',
       'transfer.title': 'Magpadala ng Pera',
+      'transfer.subtitle': 'Quantum Internal (₱0 bayad, agaran), InstaPay (24/7 real-time, max ₱50,000), o PESONet (10 AM / 1 PM / 4 PM PHT).',
+      'transfer.searchPlaceholder': 'Maghanap ng Quantum Bank, bangko o e-wallet...',
+      'transfer.filterAll': 'Lahat (16)',
+      'transfer.filterBanks': 'Mga Bangko',
+      'transfer.filterEwallets': 'Mga E-Wallet',
+      'transfer.noMatch': 'Walang katugmang bangko o e-wallet.',
+      'transfer.fromAcct': 'Mula sa Account',
+      'transfer.paymentRail': 'Paraan ng Pagpapadala',
+      'transfer.pillOnUs': 'On-Us Agaran',
+      'transfer.metaInternal': 'Bayad ₱0.00 · Limit ₱500,000 · Agarang on-us credit',
+      'transfer.metaInstapay': 'Bayad ₱15.00 · Limit ₱50,000',
+      'transfer.pillBatch': 'Batch',
+      'transfer.metaPesonet': 'Bayad ₱0.00 · 10A/1P/4P PHT',
+      'transfer.recipientAcct': 'Account ng Tatanggap',
+      'transfer.recipientName': 'Pangalan ng Tatanggap',
+      'transfer.amountLabel': 'Halaga (PHP)',
+      'transfer.refNote': 'Tala / Sanggunian',
+      'transfer.optionalPlaceholder': 'Opsyonal',
+      'transfer.reviewBtn': 'Suriin at Ituloy',
+      'transfer.digitsPlaceholder': '{n} na digit',
+      'transfer.digitsRangePlaceholder': '{min}–{max} na digit',
+      'transfer.errDigits': 'Ang {inst} ay nangangailangan ng {len} na digit.',
+      'transfer.errSameAcct': 'Hindi maaaring magkapareho ang pinagmulan at tatanggap na account.',
+      'transfer.errRecName': 'Ilagay ang pangalan ng tatanggap.',
+      'transfer.errAmount': 'Maglagay ng wastong halaga sa PHP.',
+      'transfer.errLimit': 'Lagpas sa {rail} limit bawat transaksyon ({limit}).',
+      'transfer.errInsufficient': 'Hindi sapat ang balanse (kailangan ng {need}).',
+      'transfer.confirmTitle': 'Kumpirmahin ang Pagpapadala',
+      'transfer.railInstant': 'Agaran',
+      'transfer.railRealTime': 'Real-Time',
+      'transfer.railBatch': 'Batch',
+      'transfer.settleInternal': 'Agarang on-us credit',
+      'transfer.settleInstapay': '24/7 Real-Time (<20 segundo)',
+      'transfer.settlePesonet': 'Batch sa banking days: 10:00 AM / 1:00 PM / 4:00 PM PHT',
+      'transfer.payeeTitleInternal': 'Beripikasyon ng Quantum Bank Account',
+      'transfer.payeeTitleExternal': 'Beripikasyon ng Tatanggap (PNPI / InstaPay Mar 1, 2027)',
+      'transfer.payeeChecking': 'Sinusuri ang {inst} account ng tatanggap...',
+      'transfer.payeeVerifiedInternal': 'Naberipika ang Quantum Bank account ({acct}).',
+      'transfer.payeeFormatInternal': 'Naberipika ang format ng Quantum Bank account sa Quantum Internal.',
+      'transfer.payeeFormatExternal': 'Naberipika ang format ng {inst} gamit ang {rail}.',
+      'transfer.lblFrom': 'Mula sa Account',
+      'transfer.lblInstitution': 'Tatanggap na Institusyon',
+      'transfer.lblRecNum': 'Numero ng Tatanggap',
+      'transfer.lblRecName': 'Pangalan ng Tatanggap',
+      'transfer.lblAmount': 'Halagang Ipapadala',
+      'transfer.lblFee': 'Bayad sa Daluyan',
+      'transfer.lblSettlement': 'Oras ng Pag-credit',
+      'transfer.lblTotal': 'Kabuuang Ibawas',
+      'transfer.authorizeBtn': 'Aprubahan ang Pagpapadala',
       'bills.title': 'Magbayad ng Bills',
+      'bills.subtitle': 'Kuryente, tubig, telekomunikasyon, at ahensya ng gobyerno.',
+      'bills.searchPlaceholder': 'Maghanap ng Meralco, PLDT, SSS, Pag-IBIG...',
+      'bills.filterAll': 'Lahat (9)',
+      'bills.filterUtilities': 'Mga Utility',
+      'bills.filterTelecom': 'Telecom',
+      'bills.filterGov': 'Gobyerno',
+      'bills.noMatch': 'Walang katugmang biller.',
+      'bills.catUtilities': 'Utility',
+      'bills.catTelecom': 'Telecom',
+      'bills.catGovernment': 'Gobyerno',
+      'bills.note24h': 'Maipo-post sa loob ng 24 oras',
+      'bills.noteNextDay': 'Maipo-post sa susunod na banking day',
+      'bills.noteRealtime': 'Agarang pag-post (real-time)',
+      'bills.noteRealtimePrn': 'Agarang pag-post ng PRN · ₱10 bayad',
+      'bills.note2DaysFee5': 'Maipo-post sa 2 banking days · ₱5 bayad',
+      'bills.payFrom': 'Magbayad Mula sa Account',
+      'bills.memberName': 'Pangalan ng Account / Miyembro',
+      'bills.amountLabel': 'Halaga (PHP)',
+      'bills.convFee': 'Convenience Fee',
+      'bills.reviewBtn': 'Suriin ang Bayad sa Bill',
+      'bills.errRefDigits': 'Ang {biller} ay nangangailangan ng {len} na digit.',
+      'bills.errRefChars': 'Ang {biller} ay nangangailangan ng {len} na karakter.',
+      'bills.errSub': 'Ilagay ang pangalan ng account o miyembro.',
+      'bills.errAmount': 'Maglagay ng wastong halaga ng bill sa PHP.',
+      'bills.errInsufficient': 'Hindi sapat ang balanse (kailangan ng {need}).',
+      'bills.confirmTitle': 'Kumpirmahin ang Bayad sa Bill',
+      'bills.lblBiller': 'Biller',
+      'bills.lblRef': 'Sanggunian',
+      'bills.lblMember': 'Miyembro / May-ari ng Account',
+      'bills.lblSource': 'Pinagmulang Account',
+      'bills.lblAmount': 'Halaga ng Bill',
+      'bills.lblFee': 'Convenience Fee',
+      'bills.lblTotal': 'Kabuuang Ibawas',
+      'bills.payNowBtn': 'Magbayad Ngayon',
       'balance.title': 'Pagsusuri ng Balanse',
+      'balance.subtitle': 'Magagamit at kabuuang PHP balanse sa iyong mga Quantum Bank account.',
+      'balance.available': 'Magagamit na Balanse',
+      'balance.ledger': 'Kabuuang Balanse',
+      'balance.atmLimitLeft': 'Natitirang ATM Limit',
+      'balance.instapayLimitLeft': 'Natitirang InstaPay Limit',
+      'balance.statusActive': 'Aktibo',
+      'balance.ecoNote': 'Walang nakaimprentang resibo para sa pagsusuri ng balanse maliban kung hiniling.',
+      'balance.requestSlip': 'Humingi ng Resibo ng Balanse',
       'history.title': 'Kasaysayan ng Transaksyon',
+      'history.subtitle': 'Pumili ng transaksyon upang makita ang buod ng resibo.',
+      'history.filterAll': 'Lahat',
+      'history.filterWithdraw': 'Withdraw',
+      'history.filterDeposit': 'Deposit',
+      'history.filterTransfer': 'Padala',
+      'history.filterBills': 'Bills',
+      'history.allAccounts': 'Lahat ng Account',
+      'history.sortNewest': 'Pinakabago Muna',
+      'history.sortOldest': 'Pinakaluma Muna',
+      'history.sortHighest': 'Pinakamataas na Halaga',
+      'history.sortLowest': 'Pinakamababang Halaga',
+      'history.searchPlaceholder': 'Maghanap ng ref, bangko, biller...',
+      'history.colDate': 'Petsa at Oras',
+      'history.colRef': 'Reference ID',
+      'history.colDesc': 'Detalye',
+      'history.colType': 'Uri',
+      'history.colAmount': 'Halaga',
+      'history.colBalAfter': 'Balanse Pagkatapos',
+      'history.colSummary': 'Buod',
+      'history.viewBtn': 'Tingnan',
+      'history.empty': 'Walang nakitang katugmang transaksyon.',
+      'history.typeWithdraw': 'WITHDRAW',
+      'history.typeDeposit': 'DEPOSIT',
+      'history.typeTransfer': 'PADALA',
+      'history.typeBill': 'BILL',
       'changePin.title': 'Palitan ang PIN',
       'changePin.subtitle': 'Ilagay ang kasalukuyang PIN at pumili ng bagong 4-digit PIN gamit ang pisikal na keypad.',
       'changePin.current': 'Kasalukuyang 4-Digit PIN',
@@ -255,12 +633,61 @@
       'changePin.submit': 'I-save ang Bagong PIN',
       'changePin.updating': 'Pinapalitan ang iyong PIN...',
       'changePin.success': 'Matagumpay na napalitan ang iyong PIN.',
+      'changePin.ariaDigits': '{count} sa 4 na digit ang nailagay',
       'changePin.errIncomplete': 'Kumpletuhin ang tatlong 4-digit PIN fields.',
       'changePin.errCurrent': 'Mali ang kasalukuyang PIN.',
       'changePin.errSame': 'Dapat iba ang bagong PIN sa kasalukuyang PIN.',
       'changePin.errMismatch': 'Hindi magkatugma ang bagong PIN at kumpirmasyon.',
       'changePin.errInUse': 'Hindi magagamit ang PIN na iyan. Pumili ng ibang 4-digit PIN.',
-      'hw.cardPrompt': 'Pindutin kahit saan sa screen kapag nakuha mo na ang iyong card.'
+      'hw.procDefault': 'Pinoproseso ang iyong transaksyon...',
+      'hw.procDeposit': 'Ikinikredito ang iyong cash deposit...',
+      'hw.procTransfer': 'Pinoproseso ang pagpapadala...',
+      'hw.procBill': 'Pinoproseso ang bayad sa bill...',
+      'hw.pleaseWait': 'Maghintay sandali.',
+      'hw.rcptTitle': 'Gusto mo ba ng nakaimprentang resibo?',
+      'hw.rcptTimer': 'Awtomatikong pipiliin ang HINDI sa loob ng {secs}s',
+      'hw.takeCardTitle': 'PAKIKUHA ANG IYONG CARD',
+      'hw.takeCardBeforeCash': 'Kunin muna ang iyong card bago ilabas ang pera.',
+      'hw.takeCardExit': 'Pakikuha ang iyong card upang tapusin ang transaksyon.',
+      'hw.takeCardUrgent': 'Pakikuha agad ang iyong card — may babala na!',
+      'hw.cardPrompt': 'Pindutin kahit saan sa screen kapag nakuha mo na ang iyong card.',
+      'hw.cardRetainedTitle': 'Kinupkop ang card para sa iyong seguridad',
+      'hw.cardRetainedSub': 'Kinansela at ibinalik ang withdrawal. Tumawag sa (02) 8888-7200 o bumisita sa branch ng Quantum Bank.',
+      'hw.dispensingTitle': 'Inilalabas ang pera...',
+      'hw.dispensingBillSingle': '{text} (1 papel)',
+      'hw.dispensingBills': '{text} ({bills} papel)',
+      'hw.takeCashTitle': 'PAKIKUHA ANG IYONG PERA',
+      'hw.takeCashUrgent': 'Pakikuha agad ang iyong pera bago ito bawiin!',
+      'hw.takeCashBtn': 'Kunin ang Pera',
+      'hw.cashRetractedTitle': 'Ibinalik sa safe ng makina ang hindi nakuhang pera para sa iyong proteksyon',
+      'hw.cashRetractedSub': 'Naitala ang Reference {ref}. Tumawag sa (02) 8888-7200 para sa beripikasyon.',
+      'hw.printingTitle': 'Iniimprenta ang resibo...',
+      'hw.slipTitle': 'Naimprenta na ang Resibo',
+      'hw.slipSub': 'Naimprenta na ang thermal slip sa terminal.',
+      'hw.slipHistoryTitle': 'Buod ng Resibo ng Transaksyon',
+      'hw.slipHistorySub': 'Buod ng resibo mula sa talaan ng transaksyon.',
+      'hw.slipBackHistory': 'Bumalik sa Kasaysayan',
+      'hw.slipHotline1': '24-HR HOTLINE: (02) 8888-7200',
+      'hw.slipHotline2': 'SALAMAT SA PAGTITIWALA SA AMIN',
+      'slip.date': 'PETSA',
+      'slip.time': 'ORAS',
+      'slip.location': 'LOKASYON',
+      'slip.tid': 'TERMINAL ID',
+      'slip.receiptNo': 'RESIBO BLG.',
+      'slip.cardNo': 'CARD BLG.',
+      'slip.txnType': 'URI NG TXN',
+      'slip.rail': 'DALUYAN',
+      'slip.details': 'DETALYE',
+      'slip.amount': 'HALAGA',
+      'slip.fee': 'BAYAD',
+      'slip.availBal': 'BALANSE',
+      'hw.anotherTitle': 'Gusto mo pa ba ng isa pang transaksyon?',
+      'hw.anotherSub': 'Piliin ang OO upang bumalik sa Pangunahing Menu, o HINDI upang kunin ang card.',
+      'hw.farewellTitle': 'Salamat sa pagbabangko sa Quantum Bank.',
+      'idle.title': 'Kailangan mo pa ba ng dagdag na oras?',
+      'idle.sub': 'Awtomatikong matatapos ang iyong sesyon at ibabalik ang iyong card.',
+      'idle.no': 'HINDI, IBALIK ANG CARD',
+      'idle.yes': 'OO, MAGPATULOY'
     }
   };
 
@@ -353,10 +780,10 @@
         }
       ],
       transactions: [
-        { id: `TX-${uid}014`, referenceId: ref('20261222', '90481'), accountId: sav.id, type: 'withdraw', direction: 'debit', amount: w1, fee: 0, totalAmount: s1.total, balanceBefore: s1.before, balanceAfter: s1.after, title: 'CASH WITHDRAWAL', channel: 'TID 5628482 · BGC TAGUIG', rail: 'ON-US', counterparty: `${Math.floor(w1 / 1000)} × ₱1,000`, status: 'APPROVED', timestamp: '2026-12-22T17:42:10+08:00' },
+        { id: `TX-${uid}014`, referenceId: ref('20261222', '90481'), accountId: sav.id, type: 'withdraw', direction: 'debit', amount: w1, fee: 0, totalAmount: s1.total, balanceBefore: s1.before, balanceAfter: s1.after, title: 'CASH WITHDRAWAL', channel: `TID ${CONFIG.TERMINAL_ID} · ${CONFIG.LOCATION}`, rail: 'ON-US', counterparty: `${Math.floor(w1 / 1000)} × ₱1,000`, status: 'APPROVED', timestamp: '2026-12-22T17:42:10+08:00' },
         { id: `TX-${uid}013`, referenceId: ref('20261222', '88310'), accountId: sav.id, type: 'transfer', direction: 'debit', amount: t1, fee: 15, totalAmount: s2.total, balanceBefore: s2.before, balanceAfter: s2.after, title: 'INSTAPAY TO BPI', channel: 'INSTAPAY 24/7', rail: 'InstaPay', counterparty: profile.contacts[0], status: 'APPROVED', timestamp: '2026-12-22T11:18:45+08:00' },
         { id: `TX-${uid}012`, referenceId: ref('20261221', '77152'), accountId: sav.id, type: 'bill', direction: 'debit', amount: 4862.50, fee: 0, totalAmount: s3.total, balanceBefore: s3.before, balanceAfter: s3.after, title: 'BILLS — MERALCO', channel: `CAN ••••${profile.bills.meralco.slice(-4)}`, rail: 'Bills Hub', counterparty: `Meralco (${profile.bills.meralco})`, status: 'APPROVED', timestamp: '2026-12-21T19:05:22+08:00' },
-        { id: `TX-${uid}011`, referenceId: ref('20261220', '65421'), accountId: chk.id, type: 'deposit', direction: 'credit', amount: d1, fee: 0, totalAmount: c1.total, balanceBefore: c1.before, balanceAfter: c1.after, title: 'CASH DEPOSIT', channel: 'TID 5628482 · BGC TAGUIG', rail: 'ATM DEPOSIT', counterparty: `${Math.floor(d1 / 1000)} × ₱1,000`, status: 'APPROVED', timestamp: '2026-12-20T15:30:04+08:00' },
+        { id: `TX-${uid}011`, referenceId: ref('20261220', '65421'), accountId: chk.id, type: 'deposit', direction: 'credit', amount: d1, fee: 0, totalAmount: c1.total, balanceBefore: c1.before, balanceAfter: c1.after, title: 'CASH DEPOSIT', channel: `TID ${CONFIG.TERMINAL_ID} · ${CONFIG.LOCATION}`, rail: 'ATM DEPOSIT', counterparty: `${Math.floor(d1 / 1000)} × ₱1,000`, status: 'APPROVED', timestamp: '2026-12-20T15:30:04+08:00' },
         { id: `TX-${uid}010`, referenceId: ref('20261219', '61204'), accountId: sav.id, type: 'transfer', direction: 'debit', amount: 3500, fee: 15, totalAmount: s4.total, balanceBefore: s4.before, balanceAfter: s4.after, title: 'INSTAPAY TO GCASH', channel: 'INSTAPAY 24/7', rail: 'InstaPay', counterparty: profile.contacts[1], status: 'APPROVED', timestamp: '2026-12-19T14:11:33+08:00' },
         { id: `TX-${uid}009`, referenceId: ref('20261218', '54890'), accountId: sav.id, type: 'bill', direction: 'debit', amount: 2099, fee: 0, totalAmount: s5.total, balanceBefore: s5.before, balanceAfter: s5.after, title: 'BILLS — PLDT', channel: 'PLDT HOME FIBR', rail: 'Bills Hub', counterparty: `PLDT (${profile.bills.pldt})`, status: 'APPROVED', timestamp: '2026-12-18T10:25:18+08:00' },
         { id: `TX-${uid}008`, referenceId: ref('20261216', '49012'), accountId: sav.id, type: 'transfer', direction: 'debit', amount: 18000, fee: 0, totalAmount: s6.total, balanceBefore: s6.before, balanceAfter: s6.after, title: 'PESONET TO METROBANK', channel: 'PESONET 10A/1P/4P', rail: 'PESONet', counterparty: profile.contacts[2], status: 'SETTLED', timestamp: '2026-12-16T09:44:00+08:00' },
@@ -666,19 +1093,22 @@
         if (match) {
           return {
             alias: `${maskName(match.user.customer.fullName)} (••••${recipientAccount.slice(-4)})`,
-            desc: `Quantum Bank account verified (${match.account.label}).`,
+            descKey: 'transfer.payeeVerifiedInternal',
+            descVars: { acct: match.account.label },
             resolvedName: match.user.customer.fullName
           };
         }
         return {
           alias: `${maskName(recipientName)} (••••${recipientAccount.slice(-4)})`,
-          desc: 'Quantum Bank account format verified via Quantum Internal.'
+          descKey: 'transfer.payeeFormatInternal',
+          descVars: {}
         };
       }
 
       return {
         alias: `${maskName(recipientName)} (••••${recipientAccount.slice(-4)})`,
-        desc: `${inst.name} directory format verified via ${CONFIG.RAILS[rail].name}.`
+        descKey: 'transfer.payeeFormatExternal',
+        descVars: { inst: inst.name, rail: CONFIG.RAILS[rail].name }
       };
     }
 
@@ -822,12 +1252,20 @@
   const maskPHP = (n, masked) => (masked ? '₱ ••••••' : formatPHP(n));
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  function formatShortDate(d) {
+    const months = MONTHS_SHORT[state.lang] || MONTHS_SHORT.en;
+    const mon = months[d.getMonth()];
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${mon} ${day}, ${d.getFullYear()}`;
+  }
+
   function formatDateParts(iso) {
     const d = new Date(iso);
+    const time12 = d.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: true });
     return {
       date: d.toLocaleDateString('en-PH', { year: 'numeric', month: '2-digit', day: '2-digit' }),
       time: d.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
-      short: d.toLocaleString('en-PH', { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+      short: `${formatShortDate(d)}, ${time12}`
     };
   }
 
@@ -914,7 +1352,13 @@
       flowKind: null,
       tx: null,
       wantsReceipt: false,
-      returnTarget: 'menu'
+      returnTarget: 'menu',
+      procKey: 'hw.procDefault',
+      rcptSecs: CONFIG.RECEIPT_CHOICE_SECS,
+      cardBeforeCash: false,
+      cardUrgent: false,
+      cashUrgent: false,
+      farewellOpts: null
     }
   };
 
@@ -937,8 +1381,14 @@
     return id;
   }
 
-  function t(key) {
-    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  function t(key, vars) {
+    let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+      });
+    }
+    return str;
   }
 
   function showToast(msg) {
@@ -1082,6 +1532,8 @@
       state.hSearch = '';
       state.cpActive = 'current';
       state.cpValues = { current: '', next: '', confirm: '' };
+      if (state.lang !== 'en') setLanguage('en');
+      else syncPrivacyButtons();
       showSlide(0);
       startSlideshow();
     } else {
@@ -1142,9 +1594,7 @@
     if (!auth.blocked) {
       const rem = Math.max(0, CONFIG.MAX_PIN_ATTEMPTS - auth.failedAttempts);
       const pill = document.getElementById('pin-attempts-pill');
-      pill.textContent = state.lang === 'fil'
-        ? `${rem} sa ${CONFIG.MAX_PIN_ATTEMPTS} natitirang pagsubok`
-        : `${rem} of ${CONFIG.MAX_PIN_ATTEMPTS} attempts remaining`;
+      pill.textContent = t('pin.attempts', { rem, max: CONFIG.MAX_PIN_ATTEMPTS });
       pill.className = `pill tabular-nums ${rem === 1 ? 'pill--danger' : rem === 2 ? 'pill--warn' : 'pill--neutral'}`;
     }
   }
@@ -1155,7 +1605,7 @@
       s.classList.toggle('is-filled', i < state.pinInput.length);
       s.classList.toggle('is-active', i === state.pinInput.length);
     });
-    document.getElementById('pin-slots').setAttribute('aria-label', `${state.pinInput.length} of 4 PIN digits entered`);
+    document.getElementById('pin-slots').setAttribute('aria-label', t('pin.ariaDigits', { count: state.pinInput.length }));
     const nativeInput = document.getElementById('pin-native-input');
     if (nativeInput && nativeInput.value !== state.pinInput) {
       nativeInput.value = state.pinInput;
@@ -1193,9 +1643,7 @@
 
     if (!res.blocked) {
       const banner = document.getElementById('pin-error-banner');
-      document.getElementById('pin-error-text').textContent = state.lang === 'fil'
-        ? `Maling PIN. ${res.remaining} pagsubok na lang.`
-        : `Incorrect PIN. ${res.remaining} attempt(s) remaining.`;
+      document.getElementById('pin-error-text').textContent = t('pin.errWrong', { rem: res.remaining });
       banner.hidden = false;
       if (!prefersReducedMotion) {
         document.getElementById('pin-slots').animate(
@@ -1273,17 +1721,17 @@
     });
 
     document.getElementById('w-preview-amount').textContent = formatPHP(state.wAmount);
-    document.getElementById('w-preview-bills').textContent = plan.bills > 0 ? `${plan.text} (${plan.bills} / 40 bills)` : '—';
+    document.getElementById('w-preview-bills').textContent = plan.bills > 0 ? t('withdraw.billsCount', { text: plan.text, bills: plan.bills }) : '—';
     document.getElementById('w-preview-limit').textContent = formatPHP(dailyLeft);
-    document.getElementById('w-preview-fee').textContent = '₱0.00 (On-Us)';
+    document.getElementById('w-preview-fee').textContent = t('withdraw.feeOnUs');
 
     let err = '';
     if (state.wAmount > 0) {
-      if (state.wAmount % CONFIG.LIMITS.NOTE_MULTIPLE !== 0) err = 'Withdrawal amount must be in multiples of ₱100.';
-      else if (state.wAmount > CONFIG.LIMITS.WITHDRAW_SINGLE_MAX) err = `Maximum ${formatPHP(CONFIG.LIMITS.WITHDRAW_SINGLE_MAX)} per single ATM withdrawal.`;
-      else if (plan.bills > CONFIG.LIMITS.WITHDRAW_MAX_BILLS) err = `Exceeds ${CONFIG.LIMITS.WITHDRAW_MAX_BILLS}-bill dispenser limit (${plan.bills} bills). Switch to Standard Mix or lower amount.`;
-      else if (state.wAmount > dailyLeft) err = `Exceeds remaining daily ATM withdrawal limit (${formatPHP(dailyLeft)}).`;
-      else if (state.wAmount > acct.balance) err = 'Insufficient available balance for this withdrawal.';
+      if (state.wAmount % CONFIG.LIMITS.NOTE_MULTIPLE !== 0) err = t('withdraw.errMultiple');
+      else if (state.wAmount > CONFIG.LIMITS.WITHDRAW_SINGLE_MAX) err = t('withdraw.errSingleMax', { max: formatPHP(CONFIG.LIMITS.WITHDRAW_SINGLE_MAX) });
+      else if (plan.bills > CONFIG.LIMITS.WITHDRAW_MAX_BILLS) err = t('withdraw.errMaxBills', { max: CONFIG.LIMITS.WITHDRAW_MAX_BILLS, bills: plan.bills });
+      else if (state.wAmount > dailyLeft) err = t('withdraw.errDailyLeft', { left: formatPHP(dailyLeft) });
+      else if (state.wAmount > acct.balance) err = t('withdraw.errInsufficient');
     }
 
     document.getElementById('withdraw-error-banner').hidden = !err;
@@ -1294,14 +1742,13 @@
   function openWithdrawConfirm() {
     const acct = getActiveAcct();
     const plan = service.computeBillPlan(state.wAmount, state.wMix);
-    document.getElementById('w-fee-disclosure-copy').textContent =
-      'On-Us Quantum Bank ATM transaction — ₱0.00 acquirer fee applies.';
+    document.getElementById('w-fee-disclosure-copy').textContent = t('withdraw.feeDiscCopy');
 
     document.getElementById('w-confirm-acct').textContent = `${acct.label} (${maskAcct(acct.accountNumber, true)})`;
     document.getElementById('w-confirm-amount').textContent = formatPHP(state.wAmount);
     document.getElementById('w-confirm-fee').textContent = formatPHP(0);
     document.getElementById('w-confirm-total').textContent = formatPHP(state.wAmount);
-    document.getElementById('w-confirm-notes').textContent = `${plan.text} (${plan.bills} bills)`;
+    document.getElementById('w-confirm-notes').textContent = t('withdraw.notesSummary', { text: plan.text, bills: plan.bills });
 
     document.getElementById('withdraw-step-entry').hidden = true;
     document.getElementById('withdraw-step-confirm').hidden = false;
@@ -1330,17 +1777,32 @@
     document.getElementById('cam-cnt-1000').textContent = String(c[1000]);
     document.getElementById('cam-cnt-500').textContent = String(c[500]);
     document.getElementById('cam-cnt-100').textContent = String(c[100]);
-    document.getElementById('cam-total-bills').textContent = `${totalBills} / ${CONFIG.LIMITS.CAM_MAX_BILLS} bills`;
+    document.getElementById('cam-total-bills').textContent = t('cam.billsInBinVal', { count: totalBills, max: CONFIG.LIMITS.CAM_MAX_BILLS });
     document.getElementById('cam-total-amount').textContent = formatPHP(totalAmount);
     document.getElementById('cam-daily-left').textContent = formatPHP(dailyLeft);
 
     let err = '';
-    if (totalBills > CONFIG.LIMITS.CAM_MAX_BILLS) err = `Maximum ${CONFIG.LIMITS.CAM_MAX_BILLS} bills accepted per deposit.`;
-    else if (totalAmount > dailyLeft) err = `Exceeds remaining daily cash deposit limit (${formatPHP(dailyLeft)}).`;
+    if (totalBills > CONFIG.LIMITS.CAM_MAX_BILLS) err = t('cam.errMaxBills', { max: CONFIG.LIMITS.CAM_MAX_BILLS });
+    else if (totalAmount > dailyLeft) err = t('cam.errDailyLeft', { left: formatPHP(dailyLeft) });
 
     document.getElementById('cam-error-banner').hidden = !err;
     document.getElementById('cam-error-text').textContent = err;
     document.getElementById('btn-cam-count').disabled = totalBills === 0 || Boolean(err);
+  }
+
+  function renderCamVerifySummary() {
+    const c = state.camCounts;
+    const acct = getActiveAcct();
+    const totalAmt = c[1000] * 1000 + c[500] * 500 + c[100] * 100;
+    const totalB = c[1000] + c[500] + c[100];
+    const rows = [1000, 500, 100]
+      .filter((d) => c[d] > 0)
+      .map((d) => `<div class="cam-break-row tabular-nums"><span>${c[d]} × ₱${d.toLocaleString('en-PH')}</span><strong>${formatPHP(c[d] * d)}</strong></div>`)
+      .join('');
+    document.getElementById('cam-verify-breakdown').innerHTML =
+      rows + `<div class="cam-break-row tabular-nums" style="padding-top:8px;border-top:1px solid var(--border-hairline);"><span>${esc(t('cam.totalVerified'))}</span><strong>${esc(t('cam.billCount', { count: totalB }))}</strong></div>`;
+    document.getElementById('cam-verify-acct').textContent = `${acct.shortLabel} (${maskAcct(acct.accountNumber, true)})`;
+    document.getElementById('cam-verify-total').textContent = formatPHP(totalAmt);
   }
 
   function runCamCountingSequence() {
@@ -1367,19 +1829,7 @@
     }
 
     hwTimeout(() => {
-      const c = state.camCounts;
-      const acct = getActiveAcct();
-      const totalAmt = c[1000] * 1000 + c[500] * 500 + c[100] * 100;
-      const totalB = c[1000] + c[500] + c[100];
-      const rows = [1000, 500, 100]
-        .filter((d) => c[d] > 0)
-        .map((d) => `<div class="cam-break-row tabular-nums"><span>${c[d]} × ₱${d.toLocaleString('en-PH')}</span><strong>${formatPHP(c[d] * d)}</strong></div>`)
-        .join('');
-      document.getElementById('cam-verify-breakdown').innerHTML =
-        rows + `<div class="cam-break-row tabular-nums" style="padding-top:8px;border-top:1px solid var(--border-hairline);"><span>Total Notes Verified</span><strong>${totalB} bill(s)</strong></div>`;
-      document.getElementById('cam-verify-acct').textContent = `${acct.shortLabel} (${maskAcct(acct.accountNumber, true)})`;
-      document.getElementById('cam-verify-total').textContent = formatPHP(totalAmt);
-
+      renderCamVerifySummary();
       document.getElementById('cam-step-counting').hidden = true;
       document.getElementById('cam-step-verify').hidden = false;
     }, CONFIG.CAM_COUNT_MS);
@@ -1410,7 +1860,7 @@
     const items = PH_INSTITUTIONS.filter((i) => (state.tCat === 'all' || i.category === state.tCat) && (!q || `${i.name} ${i.short}`.toLowerCase().includes(q)));
     grid.innerHTML = '';
     if (!items.length) {
-      grid.innerHTML = `<div class="empty-note" style="grid-column:1/-1;">No matching Philippine bank or e-wallet.</div>`;
+      grid.innerHTML = `<div class="empty-note" style="grid-column:1/-1;">${esc(t('transfer.noMatch'))}</div>`;
       return;
     }
     items.forEach((inst) => {
@@ -1461,8 +1911,8 @@
     document.getElementById('transfer-acct-input').placeholder = inst.isMobile
       ? '09171234567'
       : inst.minLen === inst.maxLen
-        ? `${inst.minLen} digits`
-        : `${inst.minLen}–${inst.maxLen} digits`;
+        ? t('transfer.digitsPlaceholder', { n: inst.minLen })
+        : t('transfer.digitsRangePlaceholder', { min: inst.minLen, max: inst.maxLen });
 
     const singleRail = inst.rails.length === 1;
     document.querySelectorAll('#transfer-rail-grid [data-rail]').forEach((btn) => {
@@ -1500,12 +1950,13 @@
     const note = document.getElementById('transfer-note-input').value.trim();
 
     let err = '';
-    if (recAcct.length < inst.minLen || recAcct.length > inst.maxLen) err = `${inst.name} requires ${inst.minLen === inst.maxLen ? inst.minLen : `${inst.minLen}–${inst.maxLen}`} digits.`;
-    else if (state.tRail === 'internal' && recAcct === acct.accountNumber.replace(/\D/g, '')) err = 'Source and recipient accounts cannot be the same.';
-    else if (recName.length < 3) err = 'Enter the recipient name.';
-    else if (!Number.isFinite(amount) || amount < 1) err = 'Enter a valid PHP transfer amount.';
-    else if (amount > railInfo.txnLimit) err = `Exceeds ${railInfo.name} per-transaction limit (${formatPHP(railInfo.txnLimit)}).`;
-    else if (round2(amount + railInfo.fee) > acct.balance) err = `Insufficient balance (need ${formatPHP(amount + railInfo.fee)}).`;
+    const lenSpec = inst.minLen === inst.maxLen ? String(inst.minLen) : `${inst.minLen}–${inst.maxLen}`;
+    if (recAcct.length < inst.minLen || recAcct.length > inst.maxLen) err = t('transfer.errDigits', { inst: inst.name, len: lenSpec });
+    else if (state.tRail === 'internal' && recAcct === acct.accountNumber.replace(/\D/g, '')) err = t('transfer.errSameAcct');
+    else if (recName.length < 3) err = t('transfer.errRecName');
+    else if (!Number.isFinite(amount) || amount < 1) err = t('transfer.errAmount');
+    else if (amount > railInfo.txnLimit) err = t('transfer.errLimit', { rail: railInfo.name, limit: formatPHP(railInfo.txnLimit) });
+    else if (round2(amount + railInfo.fee) > acct.balance) err = t('transfer.errInsufficient', { need: formatPHP(amount + railInfo.fee) });
 
     if (err) {
       HardwareAudio.errorBeep();
@@ -1514,8 +1965,9 @@
       return;
     }
 
-    state.tDraft = { accountId, institutionId: inst.id, rail: state.tRail, recipientAccount: recAcct, recipientName: recName, amount, note };
-    const railTag = state.tRail === 'internal' ? 'Instant' : state.tRail === 'instapay' ? 'Real-Time' : 'Batch';
+    state.tDraft = { accountId, institutionId: inst.id, rail: state.tRail, recipientAccount: recAcct, recipientName: recName, amount, note, payeeResult: null };
+    const railTag = state.tRail === 'internal' ? t('transfer.railInstant') : state.tRail === 'instapay' ? t('transfer.railRealTime') : t('transfer.railBatch');
+    const settleKey = state.tRail === 'internal' ? 'transfer.settleInternal' : state.tRail === 'instapay' ? 'transfer.settleInstapay' : 'transfer.settlePesonet';
     document.getElementById('t-confirm-rail').textContent = `${railInfo.name} · ${railTag}`;
     document.getElementById('t-confirm-from').textContent = `${acct.shortLabel} (${maskAcct(acct.accountNumber, true)})`;
     document.getElementById('t-confirm-bank').textContent = inst.name;
@@ -1523,16 +1975,16 @@
     document.getElementById('t-confirm-name').textContent = recName;
     document.getElementById('t-confirm-amount').textContent = formatPHP(amount);
     document.getElementById('t-confirm-fee').textContent = formatPHP(railInfo.fee);
-    document.getElementById('t-confirm-settle').textContent = railInfo.settlement;
+    document.getElementById('t-confirm-settle').textContent = t(settleKey);
     document.getElementById('t-confirm-total').textContent = formatPHP(amount + railInfo.fee);
 
     const pv = document.getElementById('t-payee-banner');
     const authBtn = document.getElementById('btn-transfer-authorize');
     pv.dataset.state = 'checking';
     document.getElementById('t-payee-title').textContent = state.tRail === 'internal'
-      ? 'Quantum Bank Account Verification'
-      : 'Payee Validation Readiness (PNPI / InstaPay Mar 1, 2027)';
-    document.getElementById('t-payee-desc').textContent = `Checking ${inst.name} recipient account...`;
+      ? t('transfer.payeeTitleInternal')
+      : t('transfer.payeeTitleExternal');
+    document.getElementById('t-payee-desc').textContent = t('transfer.payeeChecking', { inst: inst.name });
     document.getElementById('t-payee-alias').textContent = '—';
     authBtn.disabled = true;
 
@@ -1540,8 +1992,9 @@
     document.getElementById('transfer-step-confirm').hidden = false;
 
     const result = await service.validatePayee(state.tDraft);
+    if (state.tDraft) state.tDraft.payeeResult = result;
     pv.dataset.state = 'ready';
-    document.getElementById('t-payee-desc').textContent = result.desc;
+    document.getElementById('t-payee-desc').textContent = t(result.descKey, result.descVars);
     document.getElementById('t-payee-alias').textContent = result.alias;
     if (result.resolvedName) {
       document.getElementById('t-confirm-name').textContent = result.resolvedName;
@@ -1573,9 +2026,10 @@
     const items = PH_BILLERS.filter((b) => (state.bCat === 'all' || b.category === state.bCat) && (!q || `${b.name} ${b.short} ${b.category}`.toLowerCase().includes(q)));
     grid.innerHTML = '';
     if (!items.length) {
-      grid.innerHTML = `<div class="empty-note" style="grid-column:1/-1;">No matching biller.</div>`;
+      grid.innerHTML = `<div class="empty-note" style="grid-column:1/-1;">${esc(t('bills.noMatch'))}</div>`;
       return;
     }
+    const catKeys = { utilities: 'bills.catUtilities', telecom: 'bills.catTelecom', government: 'bills.catGovernment' };
     items.forEach((b) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1604,7 +2058,7 @@
 
       const sub = document.createElement('span');
       sub.className = 'partner-card__sub';
-      sub.textContent = b.category.charAt(0).toUpperCase() + b.category.slice(1);
+      sub.textContent = t(catKeys[b.category] || 'bills.catUtilities');
 
       btn.append(slot, nm, sub);
       btn.addEventListener('click', () => { HardwareAudio.eppBeep(); selectBiller(b.id); });
@@ -1621,9 +2075,13 @@
       c.setAttribute('aria-checked', String(sel));
     });
     document.getElementById('b-selected-name').textContent = b.name;
-    document.getElementById('b-selected-note').textContent = b.note;
+    document.getElementById('b-selected-note').textContent = t(b.noteKey);
     document.getElementById('bills-ref-label').textContent = b.refLabel;
-    document.getElementById('bills-ref-input').placeholder = b.alphanumeric ? 'S2612000481920' : `${b.minLen} digits`;
+    document.getElementById('bills-ref-input').placeholder = b.alphanumeric
+      ? 'S2612000481920'
+      : b.minLen === b.maxLen
+        ? t('transfer.digitsPlaceholder', { n: b.minLen })
+        : t('transfer.digitsRangePlaceholder', { min: b.minLen, max: b.maxLen });
     document.getElementById('bills-fee-val').textContent = formatPHP(b.fee);
   }
 
@@ -1639,10 +2097,11 @@
     const amount = round2(Number(document.getElementById('bills-amt-input').value.replace(/,/g, '')));
 
     let err = '';
-    if (refNumber.length < b.minLen || refNumber.length > b.maxLen) err = `${b.name} requires ${b.minLen === b.maxLen ? b.minLen : `${b.minLen}–${b.maxLen}`} ${b.alphanumeric ? 'characters' : 'digits'}.`;
-    else if (subscriber.length < 2) err = 'Enter the account or member name.';
-    else if (!Number.isFinite(amount) || amount < 1) err = 'Enter a valid PHP bill amount.';
-    else if (round2(amount + b.fee) > acct.balance) err = `Insufficient balance (need ${formatPHP(amount + b.fee)}).`;
+    const lenSpec = b.minLen === b.maxLen ? String(b.minLen) : `${b.minLen}–${b.maxLen}`;
+    if (refNumber.length < b.minLen || refNumber.length > b.maxLen) err = t(b.alphanumeric ? 'bills.errRefChars' : 'bills.errRefDigits', { biller: b.name, len: lenSpec });
+    else if (subscriber.length < 2) err = t('bills.errSub');
+    else if (!Number.isFinite(amount) || amount < 1) err = t('bills.errAmount');
+    else if (round2(amount + b.fee) > acct.balance) err = t('bills.errInsufficient', { need: formatPHP(amount + b.fee) });
 
     if (err) {
       HardwareAudio.errorBeep();
@@ -1668,24 +2127,23 @@
   // Balance inquiry, history & change PIN
   async function renderBalanceScreen() {
     await refreshAccounts();
-    const masked = state.privacyMasked;
     document.getElementById('balance-cards-grid').innerHTML = state.accounts.map((a) => `
       <article class="bal-card${a.accountId === state.activeAccountId ? ' is-active' : ''}">
         <div class="bal-card__head">
           <div>
             <h2>${esc(a.label)}</h2>
-            <p class="tabular-nums">${esc(maskAcct(a.accountNumber, masked))}</p>
+            <p class="tabular-nums">${esc(a.accountNumber)}</p>
           </div>
-          <span class="pill pill--ok">${esc(a.status)}</span>
+          <span class="pill pill--ok">${esc(t('balance.statusActive'))}</span>
         </div>
         <div>
-          <span class="field__label">Available Balance</span>
-          <div class="bal-card__figure tabular-nums">${esc(maskPHP(a.balance, masked))}</div>
+          <span class="field__label">${esc(t('balance.available'))}</span>
+          <div class="bal-card__figure tabular-nums">${esc(formatPHP(a.balance))}</div>
         </div>
         <div class="bal-card__metrics tabular-nums">
-          <div><span>Ledger Balance</span><strong>${esc(maskPHP(a.balance + a.holdAmount, masked))}</strong></div>
-          <div><span>ATM Limit Left</span><strong>${esc(formatPHP(Math.max(0, CONFIG.LIMITS.WITHDRAW_DAILY_MAX - a.dailyWithdrawn)))}</strong></div>
-          <div><span>InstaPay Limit Left</span><strong>${esc(formatPHP(Math.max(0, CONFIG.RAILS.instapay.dailyLimit - a.dailyTransferred)))}</strong></div>
+          <div><span>${esc(t('balance.ledger'))}</span><strong>${esc(formatPHP(a.balance + a.holdAmount))}</strong></div>
+          <div><span>${esc(t('balance.atmLimitLeft'))}</span><strong>${esc(formatPHP(Math.max(0, CONFIG.LIMITS.WITHDRAW_DAILY_MAX - a.dailyWithdrawn)))}</strong></div>
+          <div><span>${esc(t('balance.instapayLimitLeft'))}</span><strong>${esc(formatPHP(Math.max(0, CONFIG.RAILS.instapay.dailyLimit - a.dailyTransferred)))}</strong></div>
         </div>
       </article>
     `).join('');
@@ -1695,26 +2153,28 @@
     await refreshAccounts();
     const masked = state.privacyMasked;
     const sel = document.getElementById('history-acct-filter');
-    sel.innerHTML = `<option value="all">All Accounts</option>` + state.accounts.map((a) => `
+    sel.innerHTML = `<option value="all">${esc(t('history.allAccounts'))}</option>` + state.accounts.map((a) => `
       <option value="${esc(a.accountId)}" ${state.hAcct === a.accountId ? 'selected' : ''}>${esc(a.shortLabel)} (${esc(maskAcct(a.accountNumber, masked))})</option>
     `).join('');
 
     const rows = await service.transactions.list({ accountId: state.hAcct, type: state.hType, search: state.hSearch, sort: state.hSort });
     document.getElementById('history-empty').hidden = rows.length > 0;
+    const typeKeys = { withdraw: 'history.typeWithdraw', deposit: 'history.typeDeposit', transfer: 'history.typeTransfer', bill: 'history.typeBill' };
     const tbody = document.getElementById('history-tbody');
     tbody.innerHTML = rows.map((tx) => {
       const sign = tx.direction === 'credit' ? '+' : '−';
       const amt = masked ? `${sign} ₱ ••••` : `${sign} ${formatPHP(tx.totalAmount)}`;
       const pill = tx.type === 'deposit' ? 'pill--ok' : tx.type === 'transfer' ? 'pill--info' : 'pill--neutral';
+      const typeLabel = t(typeKeys[tx.type] || 'history.typeTransfer');
       return `
         <tr>
           <td class="tabular-nums nowrap">${esc(formatDateParts(tx.timestamp).short)}</td>
           <td class="mono-code nowrap">${esc(tx.referenceId)}</td>
           <td><strong>${esc(tx.title)}</strong><span class="row-sub">${esc(tx.counterparty || tx.channel)}</span></td>
-          <td><span class="pill ${pill}">${esc(tx.type.toUpperCase())}</span></td>
+          <td><span class="pill ${pill}">${esc(typeLabel)}</span></td>
           <td class="text-right tabular-nums nowrap ${tx.direction === 'credit' ? 'amt-credit' : 'amt-debit'}">${esc(amt)}</td>
           <td class="text-right tabular-nums nowrap">${esc(maskPHP(tx.balanceAfter, masked))}</td>
-          <td class="text-right"><button type="button" class="btn btn--ghost btn--sm" data-view-slip="${esc(tx.referenceId)}">View</button></td>
+          <td class="text-right"><button type="button" class="btn btn--ghost btn--sm" data-view-slip="${esc(tx.referenceId)}">${esc(t('history.viewBtn'))}</button></td>
         </tr>
       `;
     }).join('');
@@ -1730,12 +2190,34 @@
   // Change PIN
   const CP_FIELD_ORDER = ['current', 'next', 'confirm'];
 
+  function focusChangePinNativeInput(field) {
+    if (state.screen !== 'change-pin') return;
+    const inp = document.getElementById(`cp-native-${field}`);
+    if (!inp) return;
+    inp.focus({ preventScroll: true });
+    const len = inp.value.length;
+    try { inp.setSelectionRange(len, len); } catch (_e) {}
+  }
+
+  function blurChangePinNativeInputs() {
+    CP_FIELD_ORDER.forEach((field) => {
+      const inp = document.getElementById(`cp-native-${field}`);
+      if (inp) {
+        inp.value = '';
+        if (document.activeElement === inp) inp.blur();
+      }
+    });
+  }
+
   function openChangePinScreen() {
     state.cpActive = 'current';
     state.cpValues = { current: '', next: '', confirm: '' };
     document.getElementById('cp-error-banner').hidden = true;
     renderChangePinSlots();
     showScreen('change-pin');
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      focusChangePinNativeInput('current');
+    }
   }
 
   function renderChangePinSlots() {
@@ -1743,13 +2225,15 @@
       const val = state.cpValues[field];
       const row = document.querySelector(`#cp-fields [data-cp-field="${field}"]`);
       const container = document.getElementById(`cp-slots-${field}`);
+      const nativeInp = document.getElementById(`cp-native-${field}`);
+      if (nativeInp && nativeInp.value !== val) nativeInp.value = val;
       if (!row || !container) return;
       row.classList.toggle('is-focused', state.cpActive === field);
       container.querySelectorAll('.cp-slot').forEach((slot, i) => {
         slot.classList.toggle('is-filled', i < val.length);
         slot.classList.toggle('is-active', state.cpActive === field && i === val.length);
       });
-      container.setAttribute('aria-label', `${val.length} of 4 digits entered`);
+      container.setAttribute('aria-label', t('changePin.ariaDigits', { count: val.length }));
     });
   }
 
@@ -1772,6 +2256,9 @@
         { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
       );
     }
+    if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('cp-native-input')) {
+      focusChangePinNativeInput(field);
+    }
   }
 
   async function submitChangePin() {
@@ -1793,7 +2280,9 @@
     clearHwTimers();
     const newPin = next;
     state.cpValues = { current: '', next: '', confirm: '' };
-    document.getElementById('hw-proc-title').textContent = t('changePin.updating');
+    blurChangePinNativeInputs();
+    state.hw.procKey = 'changePin.updating';
+    document.getElementById('hw-proc-title').textContent = t(state.hw.procKey);
     showScreen('hw-processing');
 
     hwTimeout(async () => {
@@ -1811,8 +2300,9 @@
     state.hw.flowKind = 'withdraw';
     state.hw.wantsReceipt = false;
     state.hw.tx = null;
+    state.hw.procKey = 'hw.procDefault';
 
-    document.getElementById('hw-proc-title').textContent = 'Processing your transaction...';
+    document.getElementById('hw-proc-title').textContent = t(state.hw.procKey);
     showScreen('hw-processing');
 
     hwTimeout(async () => {
@@ -1832,13 +2322,14 @@
     }, CONFIG.PROCESSING_MS);
   }
 
-  function startNonWithdrawalHardwareSequence(procTitle, commitFn) {
+  function startNonWithdrawalHardwareSequence(procKey, commitFn) {
     clearHwTimers();
     state.hw.flowKind = 'non-withdraw';
     state.hw.wantsReceipt = false;
     state.hw.tx = null;
+    state.hw.procKey = procKey;
 
-    document.getElementById('hw-proc-title').textContent = procTitle;
+    document.getElementById('hw-proc-title').textContent = t(procKey);
     showScreen('hw-processing');
 
     hwTimeout(async () => {
@@ -1857,14 +2348,14 @@
   function runReceiptChoiceStep() {
     clearHwTimers();
     showScreen('hw-receipt-choice');
-    let secs = CONFIG.RECEIPT_CHOICE_SECS;
+    state.hw.rcptSecs = CONFIG.RECEIPT_CHOICE_SECS;
     const note = document.getElementById('hw-receipt-timer-note');
-    note.textContent = `Automatically selecting NO in ${secs}s`;
+    note.textContent = t('hw.rcptTimer', { secs: state.hw.rcptSecs });
 
     hwInterval(() => {
-      secs -= 1;
-      note.textContent = `Automatically selecting NO in ${Math.max(0, secs)}s`;
-      if (secs <= 0) handleReceiptChoice(false);
+      state.hw.rcptSecs -= 1;
+      note.textContent = t('hw.rcptTimer', { secs: Math.max(0, state.hw.rcptSecs) });
+      if (state.hw.rcptSecs <= 0) handleReceiptChoice(false);
     }, 1000);
   }
 
@@ -1891,9 +2382,11 @@
     const secsEl = document.getElementById('hw-card-secs');
     const bar = document.getElementById('hw-card-bar');
 
+    state.hw.cardBeforeCash = beforeCash;
+    state.hw.cardUrgent = false;
     wrap.dataset.urgent = 'false';
-    head.textContent = 'PLEASE TAKE YOUR CARD';
-    sub.textContent = beforeCash ? 'Collect your card before cash is dispensed.' : 'Please remove your card to finish your session.';
+    head.textContent = t('hw.takeCardTitle');
+    sub.textContent = beforeCash ? t('hw.takeCardBeforeCash') : t('hw.takeCardExit');
     let secs = CONFIG.CARD_TAKE_SECS;
     secsEl.textContent = `${secs}s`;
     bar.style.transform = 'scaleX(1)';
@@ -1905,8 +2398,9 @@
       secsEl.textContent = `${Math.max(0, secs)}s`;
       bar.style.transform = `scaleX(${Math.max(0, secs / CONFIG.CARD_TAKE_SECS)})`;
       if (secs <= CONFIG.URGENT_WARN_AT_SECS && secs > 0) {
+        state.hw.cardUrgent = true;
         wrap.dataset.urgent = 'true';
-        sub.textContent = 'Please take your card immediately — warning tone active!';
+        sub.textContent = t('hw.takeCardUrgent');
         HardwareAudio.urgentBeep();
       }
       if (secs <= 0) {
@@ -1916,8 +2410,8 @@
         }
         runFarewellStep({
           danger: true,
-          title: 'Card retained for your security',
-          sub: 'Withdrawal aborted and reversed. Please call (02) 8888-7200 or visit any Quantum Bank branch.',
+          titleKey: 'hw.cardRetainedTitle',
+          subKey: 'hw.cardRetainedSub',
           holdMs: CONFIG.ABORT_HOLD_MS
         });
       }
@@ -1935,13 +2429,20 @@
     }
   }
 
+  function formatBillBreakdownLabel(tx) {
+    const bills = tx.billCount || 1;
+    return bills === 1
+      ? t('hw.dispensingBillSingle', { text: tx.billText })
+      : t('hw.dispensingBills', { text: tx.billText, bills });
+  }
+
   function runCountingCashStep() {
     clearHwTimers();
     const tx = state.hw.tx;
     const bills = tx.billCount || 1;
     const duration = Math.min(5200, 2200 + bills * 220);
 
-    document.getElementById('hw-count-breakdown').textContent = `${tx.billText} (${bills} ${bills === 1 ? 'bill' : 'bills'})`;
+    document.getElementById('hw-count-breakdown').textContent = formatBillBreakdownLabel(tx);
     showScreen('hw-counting');
 
     const bar = document.getElementById('hw-count-bar');
@@ -1975,10 +2476,11 @@
     const secsEl = document.getElementById('hw-cash-secs');
     const bar = document.getElementById('hw-cash-bar');
 
+    state.hw.cashUrgent = false;
     wrap.dataset.urgent = 'false';
     document.getElementById('hw-cash-total').textContent = formatPHP(tx.amount);
-    document.getElementById('hw-cash-headline').textContent = 'PLEASE TAKE YOUR CASH';
-    sub.textContent = `${tx.billText} (${tx.billCount} bills)`;
+    document.getElementById('hw-cash-headline').textContent = t('hw.takeCashTitle');
+    sub.textContent = formatBillBreakdownLabel(tx);
 
     let secs = CONFIG.CASH_TAKE_SECS;
     secsEl.textContent = `${secs}s`;
@@ -1991,8 +2493,9 @@
       secsEl.textContent = `${Math.max(0, secs)}s`;
       bar.style.transform = `scaleX(${Math.max(0, secs / CONFIG.CASH_TAKE_SECS)})`;
       if (secs <= CONFIG.URGENT_WARN_AT_SECS && secs > 0) {
+        state.hw.cashUrgent = true;
         wrap.dataset.urgent = 'true';
-        sub.textContent = 'Please take your cash immediately before retraction!';
+        sub.textContent = t('hw.takeCashUrgent');
         HardwareAudio.urgentBeep();
       }
       if (secs <= 0) {
@@ -2000,8 +2503,9 @@
         await service.markCashRetracted(tx.referenceId);
         runFarewellStep({
           danger: true,
-          title: 'Uncollected cash retracted into terminal safe for your protection',
-          sub: `Reference ${tx.referenceId} logged. Contact (02) 8888-7200 for account reconciliation.`,
+          titleKey: 'hw.cashRetractedTitle',
+          subKey: 'hw.cashRetractedSub',
+          subVars: { ref: tx.referenceId },
           holdMs: CONFIG.ABORT_HOLD_MS
         });
       }
@@ -2022,19 +2526,19 @@
     const parts = formatDateParts(tx.timestamp);
     const cardMask = (state.customer && state.customer.cardMasked) || '************0000';
     const rows = [
-      ['DATE', parts.date],
-      ['TIME', parts.time],
-      ['LOCATION', CONFIG.LOCATION],
-      ['TERMINAL ID', CONFIG.TERMINAL_ID],
-      ['RECEIPT NO.', tx.referenceId],
-      ['CARD NO.', cardMask],
-      ['TXN TYPE', tx.title],
-      ['RAIL / CH.', tx.rail || 'ON-US'],
-      ['AMOUNT', formatPHP(tx.amount)],
-      ['FEE', formatPHP(tx.fee || 0)],
-      ['AVAIL. BAL.', formatPHP(tx.balanceAfter)]
+      [t('slip.date'), parts.date],
+      [t('slip.time'), parts.time],
+      [t('slip.location'), CONFIG.LOCATION],
+      [t('slip.tid'), CONFIG.TERMINAL_ID],
+      [t('slip.receiptNo'), tx.referenceId],
+      [t('slip.cardNo'), cardMask],
+      [t('slip.txnType'), tx.title],
+      [t('slip.rail'), tx.rail || 'ON-US'],
+      [t('slip.amount'), formatPHP(tx.amount)],
+      [t('slip.fee'), formatPHP(tx.fee || 0)],
+      [t('slip.availBal'), formatPHP(tx.balanceAfter)]
     ];
-    if (tx.counterparty) rows.splice(8, 0, ['DETAILS', tx.counterparty]);
+    if (tx.counterparty) rows.splice(8, 0, [t('slip.details'), tx.counterparty]);
 
     document.getElementById('thermal-slip-dl').innerHTML = rows.map(([k, v]) => `
       <div class="thermal-slip__row">
@@ -2042,6 +2546,13 @@
         <dd class="tabular-nums">${esc(v)}</dd>
       </div>
     `).join('');
+  }
+
+  function syncSlipSideCopy() {
+    const isHistory = state.hw.flowKind === 'history-preview';
+    document.getElementById('slip-side-title').textContent = t(isHistory ? 'hw.slipHistoryTitle' : 'hw.slipTitle');
+    document.getElementById('slip-side-sub').textContent = t(isHistory ? 'hw.slipHistorySub' : 'hw.slipSub');
+    document.getElementById('btn-hw-slip-done').textContent = t(isHistory ? 'hw.slipBackHistory' : 'common.continue');
   }
 
   function runReceiptPrintStep() {
@@ -2054,9 +2565,7 @@
 
     hwTimeout(() => {
       renderThermalSlipData(state.hw.tx);
-      document.getElementById('slip-side-title').textContent = 'Receipt Printed';
-      document.getElementById('slip-side-sub').textContent = 'Thermal slip generated on terminal.';
-      document.getElementById('btn-hw-slip-done').textContent = 'Continue';
+      syncSlipSideCopy();
       printing.hidden = true;
       view.hidden = false;
       document.getElementById('btn-hw-slip-done').focus();
@@ -2070,9 +2579,7 @@
     document.getElementById('hw-slip-printing').hidden = true;
     document.getElementById('hw-slip-view').hidden = false;
     renderThermalSlipData(tx);
-    document.getElementById('slip-side-title').textContent = 'Transaction Slip Summary';
-    document.getElementById('slip-side-sub').textContent = 'Read-only thermal slip summary from ledger.';
-    document.getElementById('btn-hw-slip-done').textContent = 'Back to History';
+    syncSlipSideCopy();
     showScreen('hw-receipt');
   }
 
@@ -2096,16 +2603,22 @@
     runTakeCardStep({ beforeCash: false });
   }
 
-  function runFarewellStep({ danger = false, title, sub, holdMs = CONFIG.FAREWELL_MS } = {}) {
+  function applyFarewellCopy(opts) {
+    const { danger = false, titleKey, subKey, subVars } = opts || {};
+    const box = document.getElementById('hw-farewell-box');
+    box.dataset.variant = danger ? 'danger' : 'ok';
+    document.getElementById('hw-farewell-title').textContent = titleKey ? t(titleKey) : t('hw.farewellTitle');
+    const subEl = document.getElementById('hw-farewell-sub');
+    subEl.textContent = subKey ? t(subKey, subVars) : 'THE FUTURE OF FINANCE';
+    subEl.classList.toggle('farewell-tagline', !danger && !subKey);
+  }
+
+  function runFarewellStep({ danger = false, titleKey, subKey, subVars, holdMs = CONFIG.FAREWELL_MS } = {}) {
     clearHwTimers();
     clearIdleTimers();
     state.authenticated = false;
-    const box = document.getElementById('hw-farewell-box');
-    box.dataset.variant = danger ? 'danger' : 'ok';
-    document.getElementById('hw-farewell-title').textContent = title || 'Thank you for banking with Quantum Bank.';
-    const subEl = document.getElementById('hw-farewell-sub');
-    subEl.textContent = sub || 'THE FUTURE OF FINANCE';
-    subEl.classList.toggle('farewell-tagline', !danger && !sub);
+    state.hw.farewellOpts = { danger, titleKey, subKey, subVars };
+    applyFarewellCopy(state.hw.farewellOpts);
     showScreen('hw-farewell');
 
     hwTimeout(() => {
@@ -2115,7 +2628,7 @@
 
   // Privacy toggle, language & clock
   function syncPrivacyButtons() {
-    const label = state.privacyMasked ? 'Show' : 'Hide';
+    const label = t(state.privacyMasked ? 'privacy.show' : 'privacy.hide');
     document.querySelectorAll('.privacy-label').forEach((el) => { el.textContent = label; });
   }
 
@@ -2123,31 +2636,97 @@
     state.privacyMasked = !state.privacyMasked;
     HardwareAudio.eppBeep();
     syncPrivacyButtons();
-    if (state.screen === 'balance') renderBalanceScreen();
-    else if (state.screen === 'history') renderHistoryScreen();
+    if (state.screen === 'history') renderHistoryScreen();
+  }
+
+  function updateTopbarClock() {
+    const dateEl = document.getElementById('topbar-date');
+    const clockEl = document.getElementById('topbar-clock');
+    if (!dateEl || !clockEl) return;
+    const now = new Date();
+    dateEl.textContent = formatShortDate(now);
+    clockEl.textContent = now.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: true });
   }
 
   function setLanguage(lang) {
-    state.lang = lang;
-    document.documentElement.lang = lang === 'fil' ? 'tl' : 'en';
+    state.lang = lang === 'fil' ? 'fil' : 'en';
+    document.documentElement.lang = state.lang === 'fil' ? 'tl' : 'en';
     document.querySelectorAll('#topbar-lang-switch [data-lang]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
     });
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    syncPrivacyButtons();
+    updateTopbarClock();
+
+    // Refresh active dynamic views immediately
+    if (state.screen === 'pin') {
+      service.auth.getStatus().then((auth) => {
+        if (state.screen === 'pin') {
+          updatePinBlockState(auth);
+          renderPinSlots();
+        }
+      });
+    } else if (state.screen === 'menu' && state.customer) {
+      renderMainMenu();
+    } else if (state.screen === 'withdraw' && state.accounts.length) {
+      updateWithdrawPreview();
+      if (!document.getElementById('withdraw-step-confirm').hidden) openWithdrawConfirm();
+    } else if (state.screen === 'deposit' && state.accounts.length) {
+      updateCamBinUI();
+      if (!document.getElementById('cam-step-verify').hidden) renderCamVerifySummary();
+    } else if (state.screen === 'transfer') {
+      renderInstitutionGrid();
+      selectInstitution(state.tInstId);
+      if (!document.getElementById('transfer-step-confirm').hidden && state.tDraft) {
+        const railInfo = CONFIG.RAILS[state.tDraft.rail];
+        const railTag = state.tDraft.rail === 'internal' ? t('transfer.railInstant') : state.tDraft.rail === 'instapay' ? t('transfer.railRealTime') : t('transfer.railBatch');
+        const settleKey = state.tDraft.rail === 'internal' ? 'transfer.settleInternal' : state.tDraft.rail === 'instapay' ? 'transfer.settleInstapay' : 'transfer.settlePesonet';
+        document.getElementById('t-confirm-rail').textContent = `${railInfo.name} · ${railTag}`;
+        document.getElementById('t-confirm-settle').textContent = t(settleKey);
+        document.getElementById('t-payee-title').textContent = state.tDraft.rail === 'internal' ? t('transfer.payeeTitleInternal') : t('transfer.payeeTitleExternal');
+        if (state.tDraft.payeeResult) {
+          document.getElementById('t-payee-desc').textContent = t(state.tDraft.payeeResult.descKey, state.tDraft.payeeResult.descVars);
+        }
+      }
+    } else if (state.screen === 'bills') {
+      renderBillerGrid();
+      selectBiller(state.bId);
+    } else if (state.screen === 'balance' && state.accounts.length) {
+      renderBalanceScreen();
+    } else if (state.screen === 'history' && state.accounts.length) {
+      renderHistoryScreen();
+    } else if (state.screen === 'change-pin') {
+      renderChangePinSlots();
+    } else if (state.screen === 'hw-processing') {
+      document.getElementById('hw-proc-title').textContent = t(state.hw.procKey || 'hw.procDefault');
+    } else if (state.screen === 'hw-receipt-choice') {
+      document.getElementById('hw-receipt-timer-note').textContent = t('hw.rcptTimer', { secs: Math.max(0, state.hw.rcptSecs) });
+    } else if (state.screen === 'hw-take-card') {
+      document.getElementById('hw-card-headline').textContent = t('hw.takeCardTitle');
+      document.getElementById('hw-card-sub').textContent = state.hw.cardUrgent
+        ? t('hw.takeCardUrgent')
+        : state.hw.cardBeforeCash ? t('hw.takeCardBeforeCash') : t('hw.takeCardExit');
+    } else if (state.screen === 'hw-counting' && state.hw.tx) {
+      document.getElementById('hw-count-breakdown').textContent = formatBillBreakdownLabel(state.hw.tx);
+    } else if (state.screen === 'hw-take-cash' && state.hw.tx) {
+      document.getElementById('hw-cash-headline').textContent = t('hw.takeCashTitle');
+      document.getElementById('hw-cash-notes').textContent = state.hw.cashUrgent ? t('hw.takeCashUrgent') : formatBillBreakdownLabel(state.hw.tx);
+    } else if (state.screen === 'hw-receipt' && state.hw.tx) {
+      renderThermalSlipData(state.hw.tx);
+      syncSlipSideCopy();
+    } else if (state.screen === 'hw-farewell') {
+      applyFarewellCopy(state.hw.farewellOpts);
+    }
   }
 
   function startTopbarClock() {
-    const dateEl = document.getElementById('topbar-date');
-    const clockEl = document.getElementById('topbar-clock');
-    const tick = () => {
-      const now = new Date();
-      dateEl.textContent = now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-      clockEl.textContent = now.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: true });
-    };
-    tick();
-    window.setInterval(tick, 15000);
+    updateTopbarClock();
+    window.setInterval(updateTopbarClock, 15000);
   }
 
   // Event bindings & init
@@ -2288,14 +2867,14 @@
     document.getElementById('btn-cam-add-more').addEventListener('click', () => openDepositScreen(true));
     document.getElementById('btn-cam-return').addEventListener('click', async () => {
       state.camCounts = { 1000: 0, 500: 0, 100: 0 };
-      showToast('Cash returned from deposit bin.');
+      showToast(t('cam.toastReturned'));
       await renderMainMenu();
       showScreen('menu');
     });
     document.getElementById('btn-cam-confirm').addEventListener('click', () => {
       const snapshot = { ...state.camCounts };
       state.camCounts = { 1000: 0, 500: 0, 100: 0 };
-      startNonWithdrawalHardwareSequence('Crediting cash deposit...', () => service.commitDeposit({ accountId: state.activeAccountId, counts: snapshot }));
+      startNonWithdrawalHardwareSequence('hw.procDeposit', () => service.commitDeposit({ accountId: state.activeAccountId, counts: snapshot }));
     });
 
     // Fund transfer
@@ -2322,7 +2901,7 @@
       if (!state.tDraft) return;
       const draft = { ...state.tDraft };
       state.tDraft = null;
-      startNonWithdrawalHardwareSequence('Processing transfer...', () => service.commitTransfer(draft));
+      startNonWithdrawalHardwareSequence('hw.procTransfer', () => service.commitTransfer(draft));
     });
 
     // Pay bills
@@ -2343,7 +2922,7 @@
       if (!state.bDraft) return;
       const draft = { ...state.bDraft };
       state.bDraft = null;
-      startNonWithdrawalHardwareSequence('Processing bill payment...', () => service.commitBill(draft));
+      startNonWithdrawalHardwareSequence('hw.procBill', () => service.commitBill(draft));
     });
 
     // Balance, history & change PIN
@@ -2369,6 +2948,90 @@
       state.cpActive = row.dataset.cpField;
       HardwareAudio.eppBeep();
       renderChangePinSlots();
+      focusChangePinNativeInput(state.cpActive);
+    });
+    document.getElementById('cp-fields').addEventListener('keydown', (e) => {
+      const row = e.target.closest('[data-cp-field]');
+      if (!row) return;
+      if (e.key === ' ') {
+        e.preventDefault();
+        state.cpActive = row.dataset.cpField;
+        renderChangePinSlots();
+        focusChangePinNativeInput(state.cpActive);
+      }
+    });
+    document.querySelectorAll('.cp-native-input').forEach((inp) => {
+      const field = inp.dataset.cpInput;
+      inp.addEventListener('focus', () => {
+        if (state.screen === 'change-pin' && state.cpActive !== field) {
+          state.cpActive = field;
+          renderChangePinSlots();
+        }
+      });
+      inp.addEventListener('input', () => {
+        if (state.screen !== 'change-pin') { inp.value = ''; return; }
+        const idx = CP_FIELD_ORDER.indexOf(field);
+        const digits = inp.value.replace(/\D/g, '').slice(0, 4);
+        if (inp.value !== digits) inp.value = digits;
+        if (digits !== state.cpValues[field]) {
+          if (digits.length > state.cpValues[field].length) {
+            document.getElementById('cp-error-banner').hidden = true;
+          }
+          state.cpActive = field;
+          state.cpValues[field] = digits;
+          HardwareAudio.eppBeep();
+          if (digits.length === 4 && idx < CP_FIELD_ORDER.length - 1) {
+            state.cpActive = CP_FIELD_ORDER[idx + 1];
+            renderChangePinSlots();
+            focusChangePinNativeInput(state.cpActive);
+          } else {
+            renderChangePinSlots();
+          }
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (state.screen !== 'change-pin') return;
+        const idx = CP_FIELD_ORDER.indexOf(field);
+        if (e.key === 'Backspace' && inp.value.length === 0 && idx > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          const prevField = CP_FIELD_ORDER[idx - 1];
+          state.cpActive = prevField;
+          state.cpValues[prevField] = state.cpValues[prevField].slice(0, -1);
+          HardwareAudio.eppBeep();
+          renderChangePinSlots();
+          focusChangePinNativeInput(prevField);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          const allReady = CP_FIELD_ORDER.every((f) => state.cpValues[f].length === 4);
+          if (!allReady && state.cpValues[field].length === 4 && idx < CP_FIELD_ORDER.length - 1) {
+            state.cpActive = CP_FIELD_ORDER[idx + 1];
+            HardwareAudio.eppBeep();
+            renderChangePinSlots();
+            focusChangePinNativeInput(state.cpActive);
+          } else {
+            submitChangePin();
+          }
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (state.cpValues[field].length > 0) {
+            state.cpValues[field] = '';
+            HardwareAudio.eppBeep();
+            renderChangePinSlots();
+          } else if (CP_FIELD_ORDER.some((f) => state.cpValues[f].length > 0)) {
+            state.cpActive = 'current';
+            state.cpValues = { current: '', next: '', confirm: '' };
+            HardwareAudio.eppBeep();
+            renderChangePinSlots();
+            focusChangePinNativeInput('current');
+          } else {
+            blurChangePinNativeInputs();
+            renderMainMenu().then(() => showScreen('menu'));
+          }
+        }
+      });
     });
     document.getElementById('btn-cp-clear').addEventListener('click', () => {
       state.cpActive = 'current';
@@ -2505,6 +3168,7 @@
         }
       }
       if (state.screen === 'change-pin') {
+        if (e.target && e.target.classList && e.target.classList.contains('cp-native-input')) return;
         const idx = CP_FIELD_ORDER.indexOf(state.cpActive);
         if (/^[0-9]$/.test(e.key)) {
           e.preventDefault();
