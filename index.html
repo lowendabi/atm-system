@@ -562,7 +562,18 @@
               <div class="pin-card" id="pin-active-panel">
                 <h1 class="screen-title screen-title--hero" data-i18n="pin.title">Enter your 4-digit PIN using the physical keypad.</h1>
 
-                <div class="pin-slots" id="pin-slots" role="status" aria-live="polite" aria-label="0 of 4 PIN digits entered">
+                <input
+                  type="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="4"
+                  autocomplete="one-time-code"
+                  class="sr-only pin-native-input"
+                  id="pin-native-input"
+                  aria-label="4-digit PIN"
+                >
+
+                <div class="pin-slots" id="pin-slots" role="button" tabindex="0" aria-live="polite" aria-label="0 of 4 PIN digits entered">
                   <span class="pin-slot" data-slot="0"></span>
                   <span class="pin-slot" data-slot="1"></span>
                   <span class="pin-slot" data-slot="2"></span>
@@ -1488,9 +1499,6 @@
                 <div class="slip-side">
                   <h1 class="screen-title" id="slip-side-title">Receipt Printed</h1>
                   <p class="screen-subtitle" id="slip-side-sub">Please collect your thermal slip.</p>
-                  <button type="button" class="btn btn--secondary btn--lg btn--full" data-toggle-privacy>
-                    <span><span class="privacy-label">Show</span> Balance on Slip</span>
-                  </button>
                   <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-hw-slip-done">Continue</button>
                 </div>
               </div>

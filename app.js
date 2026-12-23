@@ -1115,12 +1115,25 @@
     }, CONFIG.CARD_READ_MS);
   }
 
+  function focusPinNativeInput() {
+    if (state.screen !== 'pin' || !document.getElementById('pin-blocked-panel').hidden) return;
+    const nativeInput = document.getElementById('pin-native-input');
+    if (!nativeInput) return;
+    nativeInput.focus({ preventScroll: true });
+    const len = nativeInput.value.length;
+    try { nativeInput.setSelectionRange(len, len); } catch (_e) {}
+  }
+
   async function openPinScreen() {
     state.pinInput = '';
     document.getElementById('pin-error-banner').hidden = true;
     renderPinSlots();
-    updatePinBlockState(await service.auth.getStatus());
+    const auth = await service.auth.getStatus();
+    updatePinBlockState(auth);
     showScreen('pin');
+    if (!auth.blocked && window.matchMedia('(pointer: coarse)').matches) {
+      focusPinNativeInput();
+    }
   }
 
   function updatePinBlockState(auth) {
@@ -1143,10 +1156,15 @@
       s.classList.toggle('is-active', i === state.pinInput.length);
     });
     document.getElementById('pin-slots').setAttribute('aria-label', `${state.pinInput.length} of 4 PIN digits entered`);
+    const nativeInput = document.getElementById('pin-native-input');
+    if (nativeInput && nativeInput.value !== state.pinInput) {
+      nativeInput.value = state.pinInput;
+    }
   }
 
   async function submitPhysicalPin() {
     if (state.pinInput.length < 4) return;
+    const nativeInput = document.getElementById('pin-native-input');
     const res = await service.auth.verifyPin(state.pinInput);
     if (res.ok) {
       HardwareAudio.eppBeep();
@@ -1156,6 +1174,10 @@
       state.activeAccountId = res.accounts[0].accountId;
       state.privacyMasked = true;
       state.pinInput = '';
+      if (nativeInput) {
+        nativeInput.value = '';
+        nativeInput.blur();
+      }
       syncPrivacyButtons();
       await renderMainMenu();
       showScreen('menu');
@@ -1167,6 +1189,7 @@
     renderPinSlots();
     const status = await service.auth.getStatus();
     updatePinBlockState(status);
+    if (status.blocked && nativeInput) nativeInput.blur();
 
     if (!res.blocked) {
       const banner = document.getElementById('pin-error-banner');
@@ -1997,7 +2020,6 @@
 
   function renderThermalSlipData(tx) {
     const parts = formatDateParts(tx.timestamp);
-    const masked = state.privacyMasked;
     const cardMask = (state.customer && state.customer.cardMasked) || '************0000';
     const rows = [
       ['DATE', parts.date],
@@ -2008,9 +2030,9 @@
       ['CARD NO.', cardMask],
       ['TXN TYPE', tx.title],
       ['RAIL / CH.', tx.rail || 'ON-US'],
-      ['AMOUNT', tx.type === 'balance' ? maskPHP(tx.amount, masked) : formatPHP(tx.amount)],
+      ['AMOUNT', formatPHP(tx.amount)],
       ['FEE', formatPHP(tx.fee || 0)],
-      ['AVAIL. BAL.', maskPHP(tx.balanceAfter, masked)]
+      ['AVAIL. BAL.', formatPHP(tx.balanceAfter)]
     ];
     if (tx.counterparty) rows.splice(8, 0, ['DETAILS', tx.counterparty]);
 
@@ -2103,7 +2125,6 @@
     syncPrivacyButtons();
     if (state.screen === 'balance') renderBalanceScreen();
     else if (state.screen === 'history') renderHistoryScreen();
-    else if (state.screen === 'hw-receipt' && state.hw.tx) renderThermalSlipData(state.hw.tx);
   }
 
   function setLanguage(lang) {
@@ -2379,6 +2400,54 @@
     document.getElementById('btn-idle-yes').addEventListener('click', () => { HardwareAudio.eppBeep(); closeIdleTimeoutModal(true); });
     document.getElementById('btn-idle-no').addEventListener('click', () => { closeIdleTimeoutModal(false); startCardReturnExit(); });
 
+    // PIN screen native mobile numeric input & slot tap trigger
+    const pinSlotsEl = document.getElementById('pin-slots');
+    const pinNativeInput = document.getElementById('pin-native-input');
+    pinSlotsEl.addEventListener('click', () => {
+      focusPinNativeInput();
+    });
+    pinSlotsEl.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || (e.key === 'Enter' && state.pinInput.length < 4)) {
+        e.preventDefault();
+        focusPinNativeInput();
+      }
+    });
+    pinNativeInput.addEventListener('input', () => {
+      if (state.screen !== 'pin' || !document.getElementById('pin-blocked-panel').hidden) {
+        pinNativeInput.value = '';
+        return;
+      }
+      const digits = pinNativeInput.value.replace(/\D/g, '').slice(0, 4);
+      if (pinNativeInput.value !== digits) pinNativeInput.value = digits;
+      if (digits !== state.pinInput) {
+        if (digits.length > state.pinInput.length) {
+          document.getElementById('pin-error-banner').hidden = true;
+        }
+        state.pinInput = digits;
+        HardwareAudio.eppBeep();
+        renderPinSlots();
+      }
+    });
+    pinNativeInput.addEventListener('keydown', (e) => {
+      if (state.screen !== 'pin' || !document.getElementById('pin-blocked-panel').hidden) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.pinInput.length === 4) submitPhysicalPin();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (state.pinInput.length > 0) {
+          state.pinInput = '';
+          HardwareAudio.eppBeep();
+          renderPinSlots();
+        } else {
+          pinNativeInput.blur();
+          startCardReturnExit();
+        }
+      }
+    });
+
     // Physical keyboard input
     document.addEventListener('keydown', (e) => {
       if (state.authenticated && IDLE_ELIGIBLE_SCREENS.has(state.screen) && !state.idleModalOpen) {
@@ -2405,6 +2474,7 @@
       }
       if (state.screen === 'pin') {
         if (!document.getElementById('pin-blocked-panel').hidden) return;
+        if (e.target === pinNativeInput) return;
         if (/^[0-9]$/.test(e.key)) {
           e.preventDefault();
           if (state.pinInput.length < 4) {

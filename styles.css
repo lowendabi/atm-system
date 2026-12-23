@@ -1451,6 +1451,7 @@ html[data-screen="attract"] .atm-stage {
 }
 
 .pin-card {
+  position: relative;
   width: 100%;
   max-width: 780px;
   background-color: var(--bg-surface);
@@ -1469,11 +1470,25 @@ html[data-screen="attract"] .atm-stage {
   display: none;
 }
 
+.pin-native-input {
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  caret-color: transparent;
+}
+
 .pin-slots {
   display: grid;
   grid-template-columns: repeat(4, 114px);
   gap: 20px;
   margin: 8px 0;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.pin-slots:focus-visible {
+  outline: 3px solid var(--btn-primary);
+  outline-offset: 6px;
 }
 
 .pin-slot {
