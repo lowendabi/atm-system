@@ -97,7 +97,7 @@
     },
     {
       userId: 'USER-004',
-      pin: '0409',
+      pin: '0509',
       fullName: 'Natalie Quilinguen',
       cardMasked: '************0409',
       savings: { id: 'ACC-NTQ-SAV', number: '1042-5291-0409', balance: 176890.25, dailyWithdrawn: 3000, dailyDeposited: 0, dailyTransferred: 6000 },
@@ -107,7 +107,7 @@
     },
     {
       userId: 'USER-005',
-      pin: '0419',
+      pin: '0519',
       fullName: 'Jomari Berras',
       cardMasked: '************0419',
       savings: { id: 'ACC-JMB-SAV', number: '1042-9035-0419', balance: 95680.00, dailyWithdrawn: 3000, dailyDeposited: 0, dailyTransferred: 4200 },
