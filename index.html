@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en" data-screen="attract">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Bank — ATM</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/quantum-bank.svg">
+  <meta name="description" content="Quantum Bank ATM interface with 16:10 display scaling, multi-user PIN login, Philippine payment rails, and transaction history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Questrial&family=Sorts+Mill+Goudy&family=Source+Sans+3:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#atm-main" data-i18n="a11y.skip">Skip to ATM screen</a>
+
+  <div class="atm-backdrop">
+    <div class="atm-stage" id="atm-stage">
+      <div class="atm-shell" id="atm-shell">
+
+        <!-- Top bar -->
+        <header class="atm-topbar" id="atm-topbar" role="banner" hidden>
+          <div class="atm-topbar__left">
+            <span class="brand-slot brand-slot--sm" data-brand-slot="quantum-bank">
+              <img
+                class="brand-logo-img"
+                src="assets/logos/quantum-bank-dark.svg"
+                alt="Quantum Bank"
+                onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+              >
+              <span class="brand-logo-fallback brand-logo-fallback--qb" aria-hidden="true">QB</span>
+            </span>
+            <span class="atm-topbar__bank">Quantum Bank</span>
+            <span class="atm-topbar__tid tabular-nums">TID: 5628482</span>
+          </div>
+
+          <div class="atm-topbar__right" id="atm-topbar-controls" hidden>
+            <div class="lang-toggle" role="group" aria-label="Language" id="topbar-lang-switch">
+              <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-toggle__btn" data-lang="fil" aria-pressed="false">FIL</button>
+            </div>
+            <time class="atm-topbar__date tabular-nums" id="topbar-date">--- --, ----</time>
+            <time class="atm-topbar__clock tabular-nums" id="topbar-clock">--:--</time>
+          </div>
+        </header>
+
+        <main class="atm-main" id="atm-main" tabindex="-1">
+
+          <!-- Idle slideshow -->
+          <section class="screen screen--attract" id="screen-attract" data-screen-id="attract" aria-label="Quantum Bank Idle Screen">
+            <svg class="idle-motif idle-motif--tl" viewBox="0 0 340 240" fill="none" aria-hidden="true">
+              <path d="M0 58H96L144 106H246L294 58" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.22"/>
+              <path d="M48 0V46L96 94V176L144 224" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.16"/>
+              <circle cx="96" cy="58" r="4" fill="currentColor" fill-opacity="0.52"/>
+              <circle cx="144" cy="106" r="3.5" fill="currentColor" fill-opacity="0.4"/>
+              <circle cx="246" cy="106" r="4" fill="currentColor" fill-opacity="0.45"/>
+              <polygon points="294,51 300,55 300,61 294,65 288,61 288,55" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.42"/>
+            </svg>
+            <svg class="idle-motif idle-motif--br" viewBox="0 0 340 240" fill="none" aria-hidden="true">
+              <path d="M340 182H244L196 134H94L46 182" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.22"/>
+              <path d="M292 240V194L244 146V64L196 16" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.16"/>
+              <circle cx="244" cy="182" r="4" fill="currentColor" fill-opacity="0.52"/>
+              <circle cx="196" cy="134" r="3.5" fill="currentColor" fill-opacity="0.4"/>
+              <circle cx="94" cy="134" r="4" fill="currentColor" fill-opacity="0.45"/>
+              <polygon points="46,175 52,179 52,185 46,189 40,185 40,179" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.42"/>
+            </svg>
+
+            <div class="attract-slides" id="attract-slides">
+              <!-- Slide 1: Mobile App -->
+              <article class="attract-slide is-active" data-slide="0" aria-hidden="false">
+                <div class="slide-split">
+                  <div class="slide-copy">
+                    <div class="idle-brand-lockup">
+                      <span class="brand-slot brand-slot--idle" data-brand-slot="quantum-bank">
+                        <img
+                          class="brand-logo-img"
+                          src="assets/logos/quantum-bank.svg"
+                          alt="Quantum Bank"
+                          onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                          onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+                        >
+                        <span class="brand-logo-fallback brand-logo-fallback--idle" aria-hidden="true">QB</span>
+                      </span>
+                      <div class="idle-brand-stack">
+                        <span class="idle-brand-name">Quantum Bank</span>
+                        <span class="idle-brand-tag">THE FUTURE OF FINANCE</span>
+                      </div>
+                    </div>
+
+                    <h1 class="slide-headline">Bank on your phone.<br>Skip the line.</h1>
+                    <p class="slide-sub">Send via InstaPay, pay bills, and lock your card anytime.</p>
+
+                    <div class="qr-block" aria-label="Quantum Mobile QR code">
+                      <svg class="qr-svg" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+                        <rect width="84" height="84" rx="8" fill="#F7FBFA"/>
+                        <rect x="8" y="8" width="22" height="22" rx="3" stroke="#012226" stroke-width="4"/>
+                        <rect x="15" y="15" width="8" height="8" rx="1" fill="#012226"/>
+                        <rect x="54" y="8" width="22" height="22" rx="3" stroke="#012226" stroke-width="4"/>
+                        <rect x="61" y="15" width="8" height="8" rx="1" fill="#012226"/>
+                        <rect x="8" y="54" width="22" height="22" rx="3" stroke="#012226" stroke-width="4"/>
+                        <rect x="15" y="61" width="8" height="8" rx="1" fill="#012226"/>
+                        <rect x="37" y="10" width="6" height="6" fill="#012226"/>
+                        <rect x="37" y="22" width="10" height="6" fill="#012226"/>
+                        <rect x="10" y="37" width="12" height="6" fill="#012226"/>
+                        <rect x="28" y="37" width="16" height="6" fill="#012226"/>
+                        <rect x="50" y="37" width="6" height="12" fill="#012226"/>
+                        <rect x="62" y="37" width="12" height="6" fill="#012226"/>
+                        <rect x="37" y="51" width="12" height="6" fill="#012226"/>
+                        <rect x="56" y="54" width="6" height="20" fill="#012226"/>
+                        <rect x="37" y="65" width="12" height="9" fill="#012226"/>
+                        <rect x="68" y="54" width="6" height="8" fill="#012226"/>
+                        <rect x="68" y="68" width="6" height="6" fill="#0B4A4F"/>
+                      </svg>
+                      <div class="qr-copy">
+                        <strong>Quantum Mobile App</strong>
+                        <span>Scan to get the app</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-visual" aria-hidden="true">
+                    <div class="iphone16">
+                      <span class="iphone16__btn iphone16__btn--action"></span>
+                      <span class="iphone16__btn iphone16__btn--vol-up"></span>
+                      <span class="iphone16__btn iphone16__btn--vol-down"></span>
+                      <span class="iphone16__btn iphone16__btn--power"></span>
+                      <span class="iphone16__btn iphone16__btn--camera"></span>
+
+                      <div class="iphone16__screen">
+                        <div class="iphone16__status">
+                          <span class="iphone16__time tabular-nums">9:41</span>
+                          <div class="iphone16__island">
+                            <span class="iphone16__lens"></span>
+                          </div>
+                          <div class="iphone16__sys-icons">
+                            <svg class="iphone16__sys-svg" width="15" height="10" viewBox="0 0 15 10" fill="currentColor">
+                              <rect x="0" y="7" width="2.4" height="3" rx="0.7"/>
+                              <rect x="3.8" y="5" width="2.4" height="5" rx="0.7"/>
+                              <rect x="7.6" y="2.6" width="2.4" height="7.4" rx="0.7"/>
+                              <rect x="11.4" y="0" width="2.4" height="10" rx="0.7"/>
+                            </svg>
+                            <svg class="iphone16__sys-svg" width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                              <path d="M1.5 4.2C5.2 0.9 10.8 0.9 14.5 4.2"/>
+                              <path d="M4.2 7.1C6.4 5.1 9.6 5.1 11.8 7.1"/>
+                              <circle cx="8" cy="10.2" r="1.2" fill="currentColor" stroke="none"/>
+                            </svg>
+                            <svg class="iphone16__sys-svg" width="21" height="10" viewBox="0 0 23 11" fill="none">
+                              <rect x="0.75" y="0.75" width="18.5" height="9.5" rx="2.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3"/>
+                              <rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.4" fill="currentColor"/>
+                              <path d="M21 3.7V7.3" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                          </div>
+                        </div>
+
+                        <div class="iphone16__body">
+                          <div class="iphone16__appbar">
+                            <div class="iphone16__appbrand">
+                              <span class="iphone16__applogo" data-brand-slot="quantum-bank">
+                                <img
+                                  class="brand-logo-img"
+                                  src="assets/logos/quantum-bank.svg"
+                                  alt="Quantum Bank"
+                                  onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                                  onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="brand-logo-fallback brand-logo-fallback--qb" aria-hidden="true">QB</span>
+                              </span>
+                              <span class="iphone16__apptitle">Quantum Mobile</span>
+                            </div>
+                            <span class="iphone16__bell">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                              </svg>
+                            </span>
+                          </div>
+
+                          <div class="iphone16__card">
+                            <div class="iphone16__card-top">
+                              <span class="iphone16__card-label">Peso Savings · 4102</span>
+                              <span class="iphone16__card-tag">Card Unlocked</span>
+                            </div>
+                            <strong class="iphone16__card-bal tabular-nums">₱148,750.50</strong>
+                            <span class="iphone16__card-sub">Available Balance</span>
+                          </div>
+
+                          <div class="iphone16__actions">
+                            <div class="iphone16__action">
+                              <span class="iphone16__action-ic">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                  <polyline points="17 1 21 5 17 9"/>
+                                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                  <polyline points="7 23 3 19 7 15"/>
+                                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                              </span>
+                              <span>InstaPay</span>
+                            </div>
+                            <div class="iphone16__action">
+                              <span class="iphone16__action-ic">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                  <polyline points="14 2 14 8 20 8"/>
+                                  <line x1="8" y1="13" x2="16" y2="13"/>
+                                  <line x1="8" y1="17" x2="13" y2="17"/>
+                                </svg>
+                              </span>
+                              <span>Pay Bills</span>
+                            </div>
+                            <div class="iphone16__action">
+                              <span class="iphone16__action-ic">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                  <rect x="4" y="11" width="16" height="10" rx="2"/>
+                                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                                </svg>
+                              </span>
+                              <span>Lock Card</span>
+                            </div>
+                          </div>
+
+                          <div class="iphone16__recent">
+                            <span class="iphone16__recent-head">Recent Activity</span>
+                            <div class="iphone16__row">
+                              <div class="iphone16__row-left">
+                                <span class="iphone16__row-dot"></span>
+                                <div>
+                                  <span class="iphone16__row-title">BPI InstaPay</span>
+                                  <span class="iphone16__row-sub">Transfer · Today</span>
+                                </div>
+                              </div>
+                              <strong class="tabular-nums">−₱3,500</strong>
+                            </div>
+                            <div class="iphone16__row">
+                              <div class="iphone16__row-left">
+                                <span class="iphone16__row-dot"></span>
+                                <div>
+                                  <span class="iphone16__row-title">Meralco</span>
+                                  <span class="iphone16__row-sub">Bills · Yesterday</span>
+                                </div>
+                              </div>
+                              <strong class="tabular-nums">−₱4,862</strong>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="iphone16__home-wrap">
+                          <span class="iphone16__home-bar"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2: Flex Credit -->
+              <article class="attract-slide" data-slide="1" aria-hidden="true">
+                <div class="slide-split">
+                  <div class="slide-copy">
+                    <div class="idle-brand-lockup">
+                      <span class="brand-slot brand-slot--idle" data-brand-slot="quantum-bank">
+                        <img
+                          class="brand-logo-img"
+                          src="assets/logos/quantum-bank.svg"
+                          alt="Quantum Bank"
+                          onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                          onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+                        >
+                        <span class="brand-logo-fallback brand-logo-fallback--idle" aria-hidden="true">QB</span>
+                      </span>
+                      <div class="idle-brand-stack">
+                        <span class="idle-brand-name">Quantum Bank</span>
+                        <span class="idle-brand-tag">THE FUTURE OF FINANCE</span>
+                      </div>
+                    </div>
+
+                    <h2 class="slide-headline">Quantum Flex Credit</h2>
+                    <p class="slide-sub">0% installment for 3 months on partner merchants.</p>
+
+                    <div class="offer-highlights">
+                      <div class="offer-stat">
+                        <strong class="tabular-nums">0%</strong>
+                        <span>3-Month Installment</span>
+                      </div>
+                      <div class="offer-stat">
+                        <strong class="tabular-nums">₱0</strong>
+                        <span>First-Year Annual Fee</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-visual" aria-hidden="true">
+                    <div class="flex-card-art">
+                      <svg class="flex-card-art__nodes" viewBox="0 0 420 260" fill="none">
+                        <path d="M210 20L270 80H390" stroke="#6CE586" stroke-width="1.25" stroke-opacity="0.34"/>
+                        <path d="M270 80L315 145H420" stroke="#6CE586" stroke-width="1.25" stroke-opacity="0.22"/>
+                        <circle cx="270" cy="80" r="4" fill="#6CE586" fill-opacity="0.65"/>
+                        <circle cx="315" cy="145" r="3.5" fill="#6CE586" fill-opacity="0.5"/>
+                        <polygon points="365,55 374,60 374,70 365,75 356,70 356,60" stroke="#6CE586" stroke-width="1.25" stroke-opacity="0.45"/>
+                      </svg>
+                      <div class="flex-card-art__top">
+                        <span class="flex-card-art__brand">Quantum Bank</span>
+                        <span class="flex-card-art__tier">FLEX CREDIT</span>
+                      </div>
+                      <div class="flex-card-art__chip">
+                        <svg viewBox="0 0 54 40" fill="none">
+                          <rect x="1" y="1" width="52" height="38" rx="6" fill="#D8C287" stroke="#A69054" stroke-width="1.5"/>
+                          <line x1="18" y1="1" x2="18" y2="39" stroke="#8C763E" stroke-width="1.2"/>
+                          <line x1="36" y1="1" x2="36" y2="39" stroke="#8C763E" stroke-width="1.2"/>
+                          <line x1="1" y1="14" x2="53" y2="14" stroke="#8C763E" stroke-width="1.2"/>
+                          <line x1="1" y1="26" x2="53" y2="26" stroke="#8C763E" stroke-width="1.2"/>
+                        </svg>
+                      </div>
+                      <div class="flex-card-art__num tabular-nums">••••  ••••  ••••  8421</div>
+                      <div class="flex-card-art__foot">
+                        <span class="flex-card-art__tagline">THE FUTURE OF FINANCE</span>
+                        <div class="flex-card-art__foot-right">
+                          <span class="flex-card-art__exp tabular-nums">08/30</span>
+                          <span class="flex-card-art__network" data-brand-slot="mastercard">
+                            <img
+                              class="flex-card-art__network-img"
+                              src="assets/logos/mastercard.svg"
+                              alt="Mastercard"
+                              onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                              onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+                            >
+                            <span class="flex-card-art__network-fallback" aria-hidden="true">Mastercard</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3: PIN Safety -->
+              <article class="attract-slide" data-slide="2" aria-hidden="true">
+                <div class="slide-split">
+                  <div class="slide-copy">
+                    <div class="idle-brand-lockup">
+                      <span class="brand-slot brand-slot--idle" data-brand-slot="quantum-bank">
+                        <img
+                          class="brand-logo-img"
+                          src="assets/logos/quantum-bank.svg"
+                          alt="Quantum Bank"
+                          onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;"
+                          onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;"
+                        >
+                        <span class="brand-logo-fallback brand-logo-fallback--idle" aria-hidden="true">QB</span>
+                      </span>
+                      <div class="idle-brand-stack">
+                        <span class="idle-brand-name">Quantum Bank</span>
+                        <span class="idle-brand-tag">THE FUTURE OF FINANCE</span>
+                      </div>
+                    </div>
+
+                    <h2 class="slide-headline">Protect your PIN.</h2>
+                    <p class="slide-sub">Cover the keypad. Check the card slot before inserting.</p>
+
+                    <div class="safety-rules">
+                      <div class="safety-rule">
+                        <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Shield every keystroke from nearby cameras and bystanders.</span>
+                      </div>
+                      <div class="safety-rule">
+                        <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span>Never share your PIN or accept help from strangers at the ATM.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-visual" aria-hidden="true">
+                    <svg class="safety-vector" viewBox="0 0 460 374" fill="none">
+                      <defs>
+                        <linearGradient id="eppBezelGrad" x1="220" y1="112" x2="220" y2="356" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#27464C"/>
+                          <stop offset="48%" stop-color="#132D32"/>
+                          <stop offset="100%" stop-color="#091D21"/>
+                        </linearGradient>
+                        <linearGradient id="eppWellGrad" x1="220" y1="136" x2="220" y2="328" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#031316"/>
+                          <stop offset="100%" stop-color="#072126"/>
+                        </linearGradient>
+                        <linearGradient id="eppNumKey" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#26474D"/>
+                          <stop offset="100%" stop-color="#153237"/>
+                        </linearGradient>
+                        <linearGradient id="eppHoodGrad" x1="210" y1="54" x2="210" y2="218" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#6CE586" stop-opacity="0.30"/>
+                          <stop offset="52%" stop-color="#0C454A" stop-opacity="0.72"/>
+                          <stop offset="100%" stop-color="#031D21" stop-opacity="0.82"/>
+                        </linearGradient>
+                        <linearGradient id="eppHoodShadow" x1="215" y1="138" x2="215" y2="232" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#011013" stop-opacity="0.62"/>
+                          <stop offset="100%" stop-color="#011013" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+
+                      <ellipse cx="220" cy="356" rx="198" ry="13" fill="#000E10" fill-opacity="0.58"/>
+                      <polygon points="58,120 382,120 420,336 20,336" fill="url(#eppBezelGrad)" stroke="#6CE586" stroke-opacity="0.34" stroke-width="1.6" stroke-linejoin="round"/>
+                      <polygon points="20,336 420,336 414,352 26,352" fill="#06171A" stroke="#6CE586" stroke-opacity="0.22" stroke-width="1.2" stroke-linejoin="round"/>
+                      <line x1="63" y1="125" x2="377" y2="125" stroke="#A6E4D2" stroke-opacity="0.22" stroke-width="1.2"/>
+                      <polygon points="64,140 376,140 404,322 36,322" fill="url(#eppWellGrad)" stroke="#011215" stroke-width="2" stroke-linejoin="round"/>
+                      <line x1="39" y1="321" x2="401" y2="321" stroke="#6CE586" stroke-opacity="0.18" stroke-width="1.2"/>
+
+                      <g fill="#0A1E22">
+                        <polygon points="69,158 131,158 128,187 64,187"/>
+                        <polygon points="139,158 201,158 200,187 136,187"/>
+                        <polygon points="209,158 271,158 272,187 208,187"/>
+                      </g>
+                      <polygon points="287,158 371,158 375,187 289,187" fill="#631317"/>
+                      <g fill="url(#eppNumKey)" stroke="#7EB8AA" stroke-opacity="0.3" stroke-width="1">
+                        <polygon points="69,154 131,154 128,183 64,183"/>
+                        <polygon points="139,154 201,154 200,183 136,183"/>
+                        <polygon points="209,154 271,154 272,183 208,183"/>
+                      </g>
+                      <polygon points="287,154 371,154 375,183 289,183" fill="#B82B31" stroke="#EE7A7F" stroke-opacity="0.45" stroke-width="1"/>
+                      <g fill="#ECF8F3" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+                        <text x="98" y="173">1</text>
+                        <text x="169" y="173">2</text>
+                        <text x="240" y="173">3</text>
+                      </g>
+                      <text x="323" y="173" fill="#FFF4F4" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="10.5" letter-spacing="0.06em" text-anchor="middle">CANCEL</text>
+                      <path d="M356 165L362 171M362 165L356 171" stroke="#FFF4F4" stroke-width="1.6" stroke-linecap="round"/>
+
+                      <g fill="#0A1E22">
+                        <polygon points="62,196 127,196 123,227 57,227"/>
+                        <polygon points="135,196 200,196 199,227 132,227"/>
+                        <polygon points="208,196 273,196 275,227 207,227"/>
+                      </g>
+                      <polygon points="290,196 377,196 382,227 292,227" fill="#785009"/>
+                      <g fill="url(#eppNumKey)" stroke="#7EB8AA" stroke-opacity="0.34" stroke-width="1">
+                        <polygon points="62,192 127,192 123,223 57,223"/>
+                        <polygon points="135,192 200,192 199,223 132,223"/>
+                        <polygon points="208,192 273,192 275,223 207,223"/>
+                      </g>
+                      <polygon points="290,192 377,192 382,223 292,223" fill="#CC8E16" stroke="#F7D279" stroke-opacity="0.5" stroke-width="1"/>
+                      <g fill="#ECF8F3" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="15" text-anchor="middle">
+                        <text x="92" y="212">4</text>
+                        <text x="166" y="212">5</text>
+                        <text x="241" y="212">6</text>
+                      </g>
+                      <line x1="160" y1="217" x2="172" y2="217" stroke="#6CE586" stroke-width="1.8" stroke-linecap="round"/>
+                      <text x="328" y="212" fill="#181202" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="10.8" letter-spacing="0.06em" text-anchor="middle">CLEAR</text>
+                      <path d="M366 204L360 208L366 212" stroke="#181202" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                      <g fill="#0A1E22">
+                        <polygon points="55,237 122,237 118,270 49,270"/>
+                        <polygon points="131,237 199,237 198,270 128,270"/>
+                        <polygon points="207,237 275,237 277,270 206,270"/>
+                      </g>
+                      <polygon points="293,237 383,237 389,270 295,270" fill="#0B4C2A"/>
+                      <g fill="url(#eppNumKey)" stroke="#7EB8AA" stroke-opacity="0.38" stroke-width="1">
+                        <polygon points="55,233 122,233 118,266 49,266"/>
+                        <polygon points="131,233 199,233 198,266 128,266"/>
+                        <polygon points="207,233 275,233 277,266 206,266"/>
+                      </g>
+                      <polygon points="293,233 383,233 389,266 295,266" fill="#17854B" stroke="#7AE8A8" stroke-opacity="0.55" stroke-width="1"/>
+                      <g fill="#ECF8F3" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="15.5" text-anchor="middle">
+                        <text x="86" y="255">7</text>
+                        <text x="164" y="255">8</text>
+                        <text x="242" y="255">9</text>
+                      </g>
+                      <text x="332" y="254" fill="#F2FFF7" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="11" letter-spacing="0.06em" text-anchor="middle">ENTER</text>
+                      <circle cx="370" cy="250" r="3.6" stroke="#F2FFF7" stroke-width="1.6"/>
+
+                      <g fill="#0A1E22">
+                        <polygon points="47,280 117,280 113,316 41,316"/>
+                        <polygon points="127,280 198,280 197,316 123,316"/>
+                        <polygon points="206,280 278,280 280,316 205,316"/>
+                        <polygon points="296,280 391,280 397,316 299,316"/>
+                      </g>
+                      <g fill="url(#eppNumKey)" stroke="#7EB8AA" stroke-opacity="0.42" stroke-width="1">
+                        <polygon points="47,276 117,276 113,311 41,311"/>
+                        <polygon points="127,276 198,276 197,311 123,311"/>
+                        <polygon points="206,276 278,276 280,311 205,311"/>
+                        <polygon points="296,276 391,276 397,311 299,311"/>
+                      </g>
+                      <g fill="#ECF8F3" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+                        <text x="80" y="301">*</text>
+                        <text x="161" y="299">0</text>
+                        <text x="243" y="299">#</text>
+                      </g>
+
+                      <polygon points="58,140 382,140 390,186 50,186" fill="url(#eppHoodShadow)"/>
+                      <path d="M40 198L56 112C70 68 134 46 220 46C306 46 370 68 384 112L400 198C384 150 330 124 220 124C110 124 56 150 40 198Z" fill="url(#eppHoodGrad)" stroke="#6CE586" stroke-width="2.2" stroke-linejoin="round"/>
+                      <path d="M60 124C84 90 144 74 220 74C296 74 356 90 380 124" stroke="#A9F3B9" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M48 174C74 134 134 114 220 114C306 114 366 134 392 174" stroke="#6CE586" stroke-opacity="0.52" stroke-width="1.4" stroke-linecap="round"/>
+
+                      <g transform="translate(342, 12)">
+                        <path d="M52 4L96 20V56C96 87 77 111 52 120C27 111 8 87 8 56V20L52 4Z" fill="#012226" stroke="#6CE586" stroke-width="2.8" stroke-linejoin="round"/>
+                        <path d="M52 13L87 26V55C87 81 72 101 52 109C32 101 17 81 17 55V26L52 13Z" fill="#07353B" fill-opacity="0.72"/>
+                        <rect x="35" y="57" width="34" height="27" rx="5.5" fill="#6CE586"/>
+                        <path d="M41.5 57V46.5C41.5 40.7 46.2 36 52 36C57.8 36 62.5 40.7 62.5 46.5V57" stroke="#6CE586" stroke-width="3.6" stroke-linecap="round"/>
+                        <circle cx="52" cy="70.5" r="3.6" fill="#012226"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="idle-lower">
+              <div class="idle-dots" id="idle-dots" aria-hidden="true">
+                <span class="idle-dot is-active" data-dot="0"></span>
+                <span class="idle-dot" data-dot="1"></span>
+                <span class="idle-dot" data-dot="2"></span>
+              </div>
+              <p class="idle-prompt">PLEASE INSERT CARD</p>
+            </div>
+          </section>
+
+          <!-- Card reading -->
+          <section class="screen screen--status" id="screen-card-read" data-screen-id="card-read" aria-label="Reading EMV Card" hidden>
+            <div class="status-center">
+              <div class="emv-graphic" aria-hidden="true">
+                <svg class="icon icon--xxl" viewBox="0 0 64 46" fill="none">
+                  <rect x="2" y="2" width="60" height="42" rx="7" fill="#0B4A4F" stroke="#012226" stroke-width="2"/>
+                  <rect x="11" y="15" width="16" height="12" rx="2.5" fill="#6CE586"/>
+                  <line x1="11" y1="34" x2="42" y2="34" stroke="#F3F6F5" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h1 class="status-headline">Reading your card...</h1>
+              <p class="status-sub">Please do not remove your card.</p>
+              <div class="linear-bar" aria-hidden="true">
+                <div class="linear-bar__fill" id="card-read-bar"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Language selection -->
+          <section class="screen screen--language" id="screen-language" data-screen-id="language" aria-label="Select Language" hidden>
+            <div class="lang-screen-body">
+              <h1 class="screen-title screen-title--hero">Select Language / Pumili ng Wika</h1>
+              <p class="screen-subtitle screen-subtitle--lg">Choose your preferred language to continue.</p>
+
+              <div class="lang-choice-grid">
+                <button type="button" class="lang-choice-tile" data-choose-lang="en">
+                  <strong>ENGLISH</strong>
+                  <span>Continue in English</span>
+                </button>
+                <button type="button" class="lang-choice-tile" data-choose-lang="fil">
+                  <strong>FILIPINO</strong>
+                  <span>Magpatuloy sa Filipino</span>
+                </button>
+              </div>
+
+              <div class="lang-cancel-row">
+                <button type="button" class="btn btn--danger-outline btn--lg" id="btn-lang-cancel">Cancel &amp; Return Card</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PIN entry -->
+          <section class="screen screen--pin" id="screen-pin" data-screen-id="pin" aria-label="PIN Authentication" hidden>
+            <div class="pin-center">
+              <div class="pin-card" id="pin-active-panel">
+                <h1 class="screen-title screen-title--hero" data-i18n="pin.title">Enter your 4-digit PIN using the physical keypad.</h1>
+
+                <div class="pin-slots" id="pin-slots" role="status" aria-live="polite" aria-label="0 of 4 PIN digits entered">
+                  <span class="pin-slot" data-slot="0"></span>
+                  <span class="pin-slot" data-slot="1"></span>
+                  <span class="pin-slot" data-slot="2"></span>
+                  <span class="pin-slot" data-slot="3"></span>
+                </div>
+
+                <p class="pin-security-line" data-i18n="pin.cover">Always cover the keypad with your hand.</p>
+
+                <div class="pin-attempts-row">
+                  <span class="pill pill--neutral tabular-nums" id="pin-attempts-pill">3 of 3 attempts remaining</span>
+                </div>
+
+                <div class="alert-banner alert-banner--error" id="pin-error-banner" role="alert" hidden>
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span id="pin-error-text"></span>
+                </div>
+              </div>
+
+              <div class="blocked-card" id="pin-blocked-panel" role="alert" hidden>
+                <div class="blocked-card__icon" aria-hidden="true">
+                  <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <h1 class="screen-title screen-title--hero" data-i18n="pin.blockedTitle">Card Temporarily Blocked</h1>
+                <p class="blocked-card__desc" data-i18n="pin.blockedDesc">
+                  Three consecutive incorrect PIN entries were detected. For your protection, this card has been temporarily blocked. Please call our 24-hour hotline at (02) 8888-7200 or visit any Quantum Bank branch.
+                </p>
+                <div class="blocked-card__actions">
+                  <button type="button" class="btn btn--primary btn--xl" id="btn-blocked-home" data-i18n="pin.returnHome">Return to Home</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main menu -->
+          <section class="screen screen--menu" id="screen-menu" data-screen-id="menu" aria-label="Main Menu" hidden>
+            <div class="screen-body menu-body">
+              <div class="menu-acct-bar">
+                <div>
+                  <h1 class="menu-title" data-i18n="menu.title">Select a Transaction</h1>
+                  <p class="menu-holder" id="menu-holder-name"></p>
+                </div>
+                <div class="menu-acct-tabs" id="menu-acct-tabs" role="tablist" aria-label="Select account"></div>
+              </div>
+
+              <div class="menu-grid-2x4">
+                <button type="button" class="menu-tile menu-tile--primary" data-nav="withdraw">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M12 18v4m-3-2 3 2 3-2"></path>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.withdraw">Withdraw Cash</strong>
+                </button>
+
+                <button type="button" class="menu-tile menu-tile--primary" data-nav="deposit">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M12 2v4m-3-2 3-2 3 2"></path>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.deposit">Deposit Cash</strong>
+                </button>
+
+                <button type="button" class="menu-tile" data-nav="balance">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="7" y1="9" x2="17" y2="9"></line>
+                      <line x1="7" y1="13" x2="13" y2="13"></line>
+                      <line x1="7" y1="17" x2="10" y2="17"></line>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.balance">Balance Inquiry</strong>
+                </button>
+
+                <button type="button" class="menu-tile" data-nav="transfer">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="17 1 21 5 17 9"></polyline>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                      <polyline points="7 23 3 19 7 15"></polyline>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.transfer">Fund Transfer</strong>
+                </button>
+
+                <button type="button" class="menu-tile" data-nav="bills">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 2-1.5V8z"></path>
+                      <line x1="8" y1="10" x2="14" y2="10"></line>
+                      <line x1="8" y1="14" x2="12" y2="14"></line>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.bills">Pay Bills</strong>
+                </button>
+
+                <button type="button" class="menu-tile" data-nav="history">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                      <polyline points="3 3 3 8 8 8"></polyline>
+                      <polyline points="12 7 12 12 15 14"></polyline>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.history">Transaction History</strong>
+                </button>
+
+                <button type="button" class="menu-tile" data-nav="change-pin">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.changePin">Change PIN</strong>
+                </button>
+
+                <button type="button" class="menu-tile menu-tile--exit" id="btn-menu-exit">
+                  <span class="menu-tile__icon" aria-hidden="true">
+                    <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                  </span>
+                  <strong class="menu-tile__label" data-i18n="menu.exit">Exit / Return Card</strong>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Withdraw cash -->
+          <section class="screen screen--withdraw" id="screen-withdraw" data-screen-id="withdraw" aria-label="Withdraw Cash" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="withdraw.title">Withdraw Cash</h1>
+                  <p class="screen-subtitle" data-i18n="withdraw.subtitle">Multiples of ₱100 · Max ₱20,000 per withdrawal · Max 40 bills · ₱50,000 daily limit.</p>
+                </div>
+              </div>
+
+              <div class="two-col" id="withdraw-step-entry">
+                <div class="panel">
+                  <div class="field">
+                    <label class="field__label" for="withdraw-acct-select" data-i18n="common.account">Account</label>
+                    <select class="select-ctrl" id="withdraw-acct-select"></select>
+                  </div>
+
+                  <div class="preset-grid" id="withdraw-presets">
+                    <button type="button" class="preset-btn tabular-nums" data-w-preset="500">₱500</button>
+                    <button type="button" class="preset-btn tabular-nums" data-w-preset="1000">₱1,000</button>
+                    <button type="button" class="preset-btn tabular-nums" data-w-preset="2000">₱2,000</button>
+                    <button type="button" class="preset-btn tabular-nums" data-w-preset="5000">₱5,000</button>
+                    <button type="button" class="preset-btn tabular-nums" data-w-preset="10000">₱10,000</button>
+                    <button type="button" class="preset-btn preset-btn--alt" data-w-preset="other" data-i18n="withdraw.other">Other Amount</button>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="withdraw-custom-input" data-i18n="withdraw.customLabel">Other Amount (PHP)</label>
+                    <div class="amount-box">
+                      <span class="amount-box__sym" aria-hidden="true">₱</span>
+                      <input type="text" inputmode="numeric" class="amount-box__input tabular-nums" id="withdraw-custom-input" placeholder="0" autocomplete="off">
+                      <button type="button" class="btn btn--ghost btn--sm" id="btn-w-clear" data-i18n="common.clear">Clear</button>
+                    </div>
+                  </div>
+
+                  <div class="mix-row" role="group" aria-label="Note mix preference">
+                    <span class="mix-row__label">Note Mix:</span>
+                    <button type="button" class="chip-btn is-active" data-w-mix="standard">Standard (₱1,000 / ₱500 / ₱100)</button>
+                    <button type="button" class="chip-btn" data-w-mix="small">Small Bills (₱500 / ₱100)</button>
+                  </div>
+
+                  <div class="alert-banner alert-banner--error" id="withdraw-error-banner" role="alert" hidden>
+                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span id="withdraw-error-text"></span>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="summary-box">
+                    <div class="summary-line">
+                      <span data-i18n="withdraw.amount">Withdrawal Amount</span>
+                      <strong class="summary-line__big tabular-nums" id="w-preview-amount">₱0.00</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span data-i18n="withdraw.bills">Estimated Bills</span>
+                      <strong class="tabular-nums" id="w-preview-bills">—</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span data-i18n="withdraw.dailyLeft">Remaining Daily Limit</span>
+                      <strong class="tabular-nums" id="w-preview-limit">₱46,000.00</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span data-i18n="withdraw.acquirerFee">BSP Acquirer Fee</span>
+                      <strong class="tabular-nums" id="w-preview-fee">₱0.00 (On-Us)</strong>
+                    </div>
+                  </div>
+
+                  <div class="numpad" id="withdraw-numpad" role="group" aria-label="Amount entry keypad">
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="1">1</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="2">2</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="3">3</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="4">4</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="5">5</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="6">6</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="7">7</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="8">8</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="9">9</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="00">00</button>
+                    <button type="button" class="numpad__key tabular-nums" data-w-key="0">0</button>
+                    <button type="button" class="numpad__key" data-w-key="back" aria-label="Backspace">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 6H8l-6 6 6 6h13a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"></path>
+                        <line x1="17" y1="9" x2="11" y2="15"></line>
+                        <line x1="11" y1="9" x2="17" y2="15"></line>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-w-continue" disabled data-i18n="common.continue">Continue</button>
+                </div>
+              </div>
+
+              <div class="confirm-center" id="withdraw-step-confirm" hidden>
+                <div class="confirm-panel">
+                  <h2 class="confirm-panel__title" data-i18n="withdraw.confirmTitle">Confirm Cash Withdrawal</h2>
+
+                  <div class="fee-disclosure-box" id="w-fee-disclosure">
+                    <strong id="w-fee-disclosure-title">BSP Acquirer Fee Disclosure</strong>
+                    <p id="w-fee-disclosure-copy">On-Us Quantum Bank ATM transaction — ₱0.00 acquirer fee applies.</p>
+                  </div>
+
+                  <dl class="confirm-dl">
+                    <div class="confirm-dl__row">
+                      <dt data-i18n="common.account">Account</dt>
+                      <dd class="tabular-nums" id="w-confirm-acct">—</dd>
+                    </div>
+                    <div class="confirm-dl__row">
+                      <dt data-i18n="withdraw.amount">Withdrawal Amount</dt>
+                      <dd class="tabular-nums" id="w-confirm-amount">₱0.00</dd>
+                    </div>
+                    <div class="confirm-dl__row">
+                      <dt data-i18n="withdraw.acquirerFee">Acquirer Fee</dt>
+                      <dd class="tabular-nums" id="w-confirm-fee">₱0.00</dd>
+                    </div>
+                    <div class="confirm-dl__row">
+                      <dt data-i18n="withdraw.totalDebit">Total Debit</dt>
+                      <dd class="confirm-dl__big tabular-nums" id="w-confirm-total">₱0.00</dd>
+                    </div>
+                    <div class="confirm-dl__row">
+                      <dt data-i18n="withdraw.bills">Dispensed Notes</dt>
+                      <dd class="tabular-nums" id="w-confirm-notes">—</dd>
+                    </div>
+                  </dl>
+
+                  <div class="confirm-btns">
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-w-cancel-confirm" data-i18n="common.cancel">Cancel</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-w-proceed" data-i18n="withdraw.proceed">Proceed with Withdrawal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Deposit cash -->
+          <section class="screen screen--deposit" id="screen-deposit" data-screen-id="deposit" aria-label="Deposit Cash" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="cam.title">Deposit Cash</h1>
+                  <p class="screen-subtitle" data-i18n="cam.reminder">Insert flat, unfolded ₱100, ₱500, or ₱1,000 bills (max 100 bills). Remove clips or staples. This machine does not dispense change — please insert the exact amount.</p>
+                </div>
+              </div>
+
+              <div class="two-col" id="cam-step-insert">
+                <div class="panel">
+                  <div class="field">
+                    <label class="field__label" for="cam-acct-select" data-i18n="cam.destAcct">Destination Account</label>
+                    <select class="select-ctrl" id="cam-acct-select"></select>
+                  </div>
+
+                  <div class="cam-notice">
+                    <svg class="icon icon--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span data-i18n="cam.reminder">Insert flat, unfolded ₱100, ₱500, or ₱1,000 bills (max 100 bills). Remove clips or staples. This machine does not dispense change — please insert the exact amount.</span>
+                  </div>
+
+                  <div class="field">
+                    <span class="field__label" data-i18n="cam.addNotes">Insert Bills into Cash Bin</span>
+                    <div class="cam-denom-grid">
+                      <div class="cam-denom-row">
+                        <strong class="tabular-nums">₱1,000 Bills</strong>
+                        <div class="cam-stepper">
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="1000" data-cam-delta="-1">−1</button>
+                          <span class="cam-count tabular-nums" id="cam-cnt-1000">0</span>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="1000" data-cam-delta="1">+1</button>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="1000" data-cam-delta="5">+5</button>
+                        </div>
+                      </div>
+                      <div class="cam-denom-row">
+                        <strong class="tabular-nums">₱500 Bills</strong>
+                        <div class="cam-stepper">
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="500" data-cam-delta="-1">−1</button>
+                          <span class="cam-count tabular-nums" id="cam-cnt-500">0</span>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="500" data-cam-delta="1">+1</button>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="500" data-cam-delta="5">+5</button>
+                        </div>
+                      </div>
+                      <div class="cam-denom-row">
+                        <strong class="tabular-nums">₱100 Bills</strong>
+                        <div class="cam-stepper">
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="100" data-cam-delta="-1">−1</button>
+                          <span class="cam-count tabular-nums" id="cam-cnt-100">0</span>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="100" data-cam-delta="1">+1</button>
+                          <button type="button" class="btn btn--secondary btn--md" data-cam-add="100" data-cam-delta="5">+5</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="summary-box">
+                    <div class="summary-line">
+                      <span>Bills in Bin</span>
+                      <strong class="tabular-nums" id="cam-total-bills">0 / 100 bills</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span>Estimated Total</span>
+                      <strong class="summary-line__big tabular-nums" id="cam-total-amount">₱0.00</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span>Daily Deposit Limit Left</span>
+                      <strong class="tabular-nums" id="cam-daily-left">₱100,000.00</strong>
+                    </div>
+                  </div>
+
+                  <div class="cam-quick-bundles">
+                    <span class="field__label">Quick Bundles</span>
+                    <div class="preset-grid">
+                      <button type="button" class="preset-btn tabular-nums" data-cam-bundle="1000">₱1,000</button>
+                      <button type="button" class="preset-btn tabular-nums" data-cam-bundle="5000">₱5,000</button>
+                      <button type="button" class="preset-btn tabular-nums" data-cam-bundle="10000">₱10,000</button>
+                    </div>
+                  </div>
+
+                  <div class="alert-banner alert-banner--error" id="cam-error-banner" role="alert" hidden>
+                    <span id="cam-error-text"></span>
+                  </div>
+
+                  <div class="panel-bottom-btns">
+                    <button type="button" class="btn btn--secondary btn--lg" id="btn-cam-clear">Clear Bin</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-count" disabled>Close Bin &amp; Count Notes</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="confirm-center" id="cam-step-counting" hidden>
+                <div class="status-center status-center--compact">
+                  <h2 class="status-headline">Counting and verifying notes...</h2>
+                  <p class="status-sub">Please wait while the cash acceptor checks each bill.</p>
+                  <div class="linear-bar" aria-hidden="true">
+                    <div class="linear-bar__fill" id="cam-count-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="confirm-center" id="cam-step-verify" hidden>
+                <div class="confirm-panel confirm-panel--wide">
+                  <h2 class="confirm-panel__title">Verified Cash Deposit Summary</h2>
+                  <div class="cam-breakdown-table" id="cam-verify-breakdown"></div>
+                  <div class="cam-verify-total">
+                    <span>Total Deposit to <strong id="cam-verify-acct">Savings</strong></span>
+                    <strong class="tabular-nums" id="cam-verify-total">₱0.00</strong>
+                  </div>
+                  <div class="cam-verify-actions">
+                    <button type="button" class="btn btn--danger-outline btn--xl" id="btn-cam-return">Return Cash / Cancel</button>
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-cam-add-more">Add Cash</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-cam-confirm">Confirm Deposit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Fund transfer -->
+          <section class="screen screen--transfer" id="screen-transfer" data-screen-id="transfer" aria-label="Fund Transfer" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="transfer.title">Fund Transfer</h1>
+                  <p class="screen-subtitle">Quantum Internal (₱0 fee, instant), InstaPay (24/7 real-time, max ₱50,000), or PESONet (10 AM / 1 PM / 4 PM PHT).</p>
+                </div>
+              </div>
+
+              <div class="two-col" id="transfer-step-entry">
+                <div class="panel panel--scroll">
+                  <div class="dir-head">
+                    <input type="search" class="input-ctrl" id="transfer-search" placeholder="Search Quantum Bank, PH banks &amp; e-wallets..." autocomplete="off">
+                    <div class="chip-row" id="transfer-cat-row" role="group" aria-label="Institution filter">
+                      <button type="button" class="chip-btn is-active" data-inst-cat="all">All (16)</button>
+                      <button type="button" class="chip-btn" data-inst-cat="bank">Banks</button>
+                      <button type="button" class="chip-btn" data-inst-cat="ewallet">E-Wallets</button>
+                    </div>
+                  </div>
+                  <div class="partner-grid" id="transfer-inst-grid" role="radiogroup" aria-label="Receiving institution"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="field">
+                    <label class="field__label" for="transfer-src-acct">From Account</label>
+                    <select class="select-ctrl" id="transfer-src-acct"></select>
+                  </div>
+
+                  <div class="field">
+                    <span class="field__label">Payment Rail</span>
+                    <div class="rail-grid" id="transfer-rail-grid" role="radiogroup" aria-label="Payment rail">
+                      <button type="button" class="rail-btn rail-btn--full" data-rail="internal" role="radio" aria-checked="false" disabled hidden>
+                        <div class="rail-btn__top">
+                          <span class="brand-slot brand-slot--rail brand-slot--rail-qb" data-brand-slot="quantum-bank">
+                            <img class="brand-logo-img" src="assets/logos/quantum-bank-dark.svg" alt="Quantum Bank" loading="lazy" onload="this.dataset.loaded='true';" onerror="this.hidden=true;">
+                            <span class="rail-qb-label">Quantum Internal</span>
+                          </span>
+                          <span class="pill pill--ok">On-Us Instant</span>
+                        </div>
+                        <span class="rail-btn__meta tabular-nums">Fee ₱0.00 · Limit ₱500,000 · Instant on-us credit</span>
+                      </button>
+
+                      <button type="button" class="rail-btn is-selected" data-rail="instapay" role="radio" aria-checked="true">
+                        <div class="rail-btn__top">
+                          <span class="brand-slot brand-slot--rail" data-brand-slot="instapay">
+                            <img class="brand-logo-img" src="assets/logos/instapay.svg" alt="InstaPay" loading="lazy" onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;" onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;">
+                            <span class="brand-logo-fallback">InstaPay</span>
+                          </span>
+                          <span class="pill pill--ok">24/7 &lt;20s</span>
+                        </div>
+                        <span class="rail-btn__meta tabular-nums">Fee ₱15.00 · Limit ₱50,000</span>
+                      </button>
+
+                      <button type="button" class="rail-btn" data-rail="pesonet" role="radio" aria-checked="false">
+                        <div class="rail-btn__top">
+                          <span class="brand-slot brand-slot--rail" data-brand-slot="pesonet">
+                            <img class="brand-logo-img" src="assets/logos/pesonet.svg" alt="PESONet" loading="lazy" onload="this.dataset.loaded='true'; if(this.nextElementSibling) this.nextElementSibling.hidden=true;" onerror="this.hidden=true; if(this.nextElementSibling) this.nextElementSibling.hidden=false;">
+                            <span class="brand-logo-fallback">PESONet</span>
+                          </span>
+                          <span class="pill pill--info">Batch</span>
+                        </div>
+                        <span class="rail-btn__meta tabular-nums">Fee ₱0.00 · 10A/1P/4P PHT</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="row-2">
+                    <div class="field">
+                      <label class="field__label" for="transfer-acct-input" id="transfer-acct-label">Recipient Account</label>
+                      <input type="text" inputmode="numeric" class="input-ctrl tabular-nums" id="transfer-acct-input" placeholder="10–12 digits" autocomplete="off">
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="transfer-name-input">Recipient Name</label>
+                      <input type="text" class="input-ctrl" id="transfer-name-input" placeholder="Maria Dela Cruz" autocomplete="off">
+                    </div>
+                  </div>
+
+                  <div class="row-2">
+                    <div class="field">
+                      <label class="field__label" for="transfer-amt-input">Amount (PHP)</label>
+                      <div class="amount-box amount-box--sm">
+                        <span class="amount-box__sym" aria-hidden="true">₱</span>
+                        <input type="text" inputmode="decimal" class="amount-box__input tabular-nums" id="transfer-amt-input" placeholder="0.00" autocomplete="off">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="transfer-note-input">Reference Note</label>
+                      <input type="text" class="input-ctrl" id="transfer-note-input" placeholder="Optional" maxlength="40" autocomplete="off">
+                    </div>
+                  </div>
+
+                  <div class="alert-banner alert-banner--error" id="transfer-error-banner" role="alert" hidden>
+                    <span id="transfer-error-text"></span>
+                  </div>
+
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-transfer-review">Validate Payee &amp; Review</button>
+                </div>
+              </div>
+
+              <div class="confirm-center" id="transfer-step-confirm" hidden>
+                <div class="confirm-panel confirm-panel--wide">
+                  <div class="confirm-panel__head">
+                    <h2 class="confirm-panel__title">Confirm Fund Transfer</h2>
+                    <span class="pill pill--info" id="t-confirm-rail">InstaPay · Real-Time</span>
+                  </div>
+
+                  <div class="payee-banner" id="t-payee-banner" data-state="checking">
+                    <div>
+                      <strong id="t-payee-title">Payee Validation Readiness (PNPI / InstaPay Mar 1, 2027)</strong>
+                      <span id="t-payee-desc">Verifying recipient directory preview...</span>
+                    </div>
+                    <strong class="tabular-nums" id="t-payee-alias">—</strong>
+                  </div>
+
+                  <dl class="confirm-dl confirm-dl--2col">
+                    <div class="confirm-dl__row"><dt>From Account</dt><dd class="tabular-nums" id="t-confirm-from">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Receiving Institution</dt><dd id="t-confirm-bank">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Recipient Number</dt><dd class="tabular-nums" id="t-confirm-acct">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Recipient Name</dt><dd id="t-confirm-name">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Transfer Amount</dt><dd class="tabular-nums" id="t-confirm-amount">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt>Rail Fee</dt><dd class="tabular-nums" id="t-confirm-fee">₱15.00</dd></div>
+                    <div class="confirm-dl__row"><dt>Clearing / Settlement</dt><dd id="t-confirm-settle">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="t-confirm-total">₱0.00</dd></div>
+                  </dl>
+
+                  <div class="confirm-btns">
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-transfer-back">Back</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-transfer-authorize">Authorize Transfer</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pay bills -->
+          <section class="screen screen--bills" id="screen-bills" data-screen-id="bills" aria-label="Pay Bills" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="bills.title">Pay Bills</h1>
+                  <p class="screen-subtitle">Utilities, telecom, and Philippine government agencies.</p>
+                </div>
+              </div>
+
+              <div class="two-col" id="bills-step-entry">
+                <div class="panel panel--scroll">
+                  <div class="dir-head">
+                    <input type="search" class="input-ctrl" id="bills-search" placeholder="Search Meralco, PLDT, SSS, Pag-IBIG..." autocomplete="off">
+                    <div class="chip-row" id="bills-cat-row" role="group" aria-label="Biller category">
+                      <button type="button" class="chip-btn is-active" data-biller-cat="all">All (9)</button>
+                      <button type="button" class="chip-btn" data-biller-cat="utilities">Utilities</button>
+                      <button type="button" class="chip-btn" data-biller-cat="telecom">Telecom</button>
+                      <button type="button" class="chip-btn" data-biller-cat="government">Government</button>
+                    </div>
+                  </div>
+                  <div class="partner-grid partner-grid--2col" id="bills-grid" role="radiogroup" aria-label="Select biller"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="biller-box">
+                    <strong id="b-selected-name">Meralco</strong>
+                    <span id="b-selected-note">Posts within 24 hours</span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="bills-src-acct">Pay From Account</label>
+                    <select class="select-ctrl" id="bills-src-acct"></select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="bills-ref-input" id="bills-ref-label">Customer Account Number (CAN)</label>
+                    <input type="text" class="input-ctrl tabular-nums" id="bills-ref-input" placeholder="10 digits" autocomplete="off">
+                  </div>
+
+                  <div class="row-2">
+                    <div class="field">
+                      <label class="field__label" for="bills-sub-input">Account / Member Name</label>
+                      <input type="text" class="input-ctrl" id="bills-sub-input" autocomplete="off">
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="bills-amt-input">Amount (PHP)</label>
+                      <div class="amount-box amount-box--sm">
+                        <span class="amount-box__sym" aria-hidden="true">₱</span>
+                        <input type="text" inputmode="decimal" class="amount-box__input tabular-nums" id="bills-amt-input" placeholder="0.00" autocomplete="off">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="summary-line summary-line--strip tabular-nums">
+                    <span>Convenience Fee</span>
+                    <strong id="bills-fee-val">₱0.00</strong>
+                  </div>
+
+                  <div class="alert-banner alert-banner--error" id="bills-error-banner" role="alert" hidden>
+                    <span id="bills-error-text"></span>
+                  </div>
+
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-bills-review">Review Bill Payment</button>
+                </div>
+              </div>
+
+              <div class="confirm-center" id="bills-step-confirm" hidden>
+                <div class="confirm-panel">
+                  <h2 class="confirm-panel__title">Confirm Bill Payment</h2>
+                  <dl class="confirm-dl">
+                    <div class="confirm-dl__row"><dt>Biller</dt><dd id="b-confirm-biller">—</dd></div>
+                    <div class="confirm-dl__row"><dt id="b-confirm-ref-lbl">Reference</dt><dd class="tabular-nums" id="b-confirm-ref">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Member / Account Holder</dt><dd id="b-confirm-sub">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Source Account</dt><dd class="tabular-nums" id="b-confirm-acct">—</dd></div>
+                    <div class="confirm-dl__row"><dt>Bill Amount</dt><dd class="tabular-nums" id="b-confirm-amt">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt>Convenience Fee</dt><dd class="tabular-nums" id="b-confirm-fee">₱0.00</dd></div>
+                    <div class="confirm-dl__row"><dt>Total Debit</dt><dd class="confirm-dl__big tabular-nums" id="b-confirm-total">₱0.00</dd></div>
+                  </dl>
+                  <div class="confirm-btns">
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-bills-back">Back</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-bills-authorize">Pay Bill Now</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Balance inquiry -->
+          <section class="screen screen--balance" id="screen-balance" data-screen-id="balance" aria-label="Balance Inquiry" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="balance.title">Balance Inquiry</h1>
+                  <p class="screen-subtitle">Available and ledger PHP balances across your Quantum Bank accounts.</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--lg" data-toggle-privacy>
+                  <span class="privacy-label">Show</span>
+                </button>
+              </div>
+
+              <div class="balance-grid" id="balance-cards-grid"></div>
+
+              <div class="eco-bar">
+                <p class="eco-bar__note">No paper receipt is printed for on-screen balance inquiry unless requested.</p>
+                <div class="eco-bar__btns">
+                  <button type="button" class="btn btn--secondary btn--lg" data-nav="history">Transaction History</button>
+                  <button type="button" class="btn btn--primary btn--lg" id="btn-request-bal-slip">Request Balance Slip</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Transaction history -->
+          <section class="screen screen--history" id="screen-history" data-screen-id="history" aria-label="Transaction History" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="history.title">Transaction History</h1>
+                  <p class="screen-subtitle">Select any row to inspect its thermal receipt summary.</p>
+                </div>
+                <button type="button" class="btn btn--secondary btn--lg" data-toggle-privacy>
+                  <span class="privacy-label">Show</span>
+                </button>
+              </div>
+
+              <div class="table-bar">
+                <div class="chip-row" id="history-type-row" role="group" aria-label="Filter type">
+                  <button type="button" class="chip-btn is-active" data-tx-type="all">All</button>
+                  <button type="button" class="chip-btn" data-tx-type="withdraw">Withdraw</button>
+                  <button type="button" class="chip-btn" data-tx-type="deposit">Deposit</button>
+                  <button type="button" class="chip-btn" data-tx-type="transfer">Transfer</button>
+                  <button type="button" class="chip-btn" data-tx-type="bill">Bills</button>
+                </div>
+                <div class="table-bar__right">
+                  <select class="select-ctrl select-ctrl--sm" id="history-acct-filter" aria-label="Filter account"></select>
+                  <select class="select-ctrl select-ctrl--sm" id="history-sort" aria-label="Sort">
+                    <option value="date_desc">Newest First</option>
+                    <option value="date_asc">Oldest First</option>
+                    <option value="amount_desc">Highest Amount</option>
+                    <option value="amount_asc">Lowest Amount</option>
+                  </select>
+                  <input type="search" class="input-ctrl input-ctrl--sm" id="history-search" placeholder="Search ref, bank, biller..." autocomplete="off">
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date &amp; Time</th>
+                      <th scope="col">Reference ID</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Type</th>
+                      <th scope="col" class="text-right">Amount</th>
+                      <th scope="col" class="text-right">Balance After</th>
+                      <th scope="col" class="text-right">Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody"></tbody>
+                </table>
+                <div class="empty-note" id="history-empty" hidden>No matching transactions found.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Change PIN -->
+          <section class="screen screen--change-pin" id="screen-change-pin" data-screen-id="change-pin" aria-label="Change PIN" hidden>
+            <div class="screen-body flow-body">
+              <div class="flow-top">
+                <button type="button" class="btn btn--secondary btn--lg" data-back="menu">
+                  <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  <span data-i18n="common.mainMenu">Main Menu</span>
+                </button>
+                <div class="flow-top__titles">
+                  <h1 class="screen-title" data-i18n="changePin.title">Change PIN</h1>
+                  <p class="screen-subtitle" data-i18n="changePin.subtitle">Enter your current PIN and choose a new 4-digit PIN using the physical keypad.</p>
+                </div>
+              </div>
+
+              <div class="change-pin-center">
+                <div class="change-pin-card">
+                  <div class="cp-fields" id="cp-fields">
+                    <button type="button" class="cp-row is-focused" data-cp-field="current">
+                      <span class="cp-row__label" data-i18n="changePin.current">Current 4-Digit PIN</span>
+                      <span class="cp-slots" id="cp-slots-current" aria-label="0 of 4 digits entered">
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="cp-row" data-cp-field="next">
+                      <span class="cp-row__label" data-i18n="changePin.next">New 4-Digit PIN</span>
+                      <span class="cp-slots" id="cp-slots-next" aria-label="0 of 4 digits entered">
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="cp-row" data-cp-field="confirm">
+                      <span class="cp-row__label" data-i18n="changePin.confirm">Confirm New 4-Digit PIN</span>
+                      <span class="cp-slots" id="cp-slots-confirm" aria-label="0 of 4 digits entered">
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                        <span class="cp-slot"></span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <p class="cp-cover-note" data-i18n="pin.cover">Always cover the keypad with your hand.</p>
+
+                  <div class="alert-banner alert-banner--error" id="cp-error-banner" role="alert" hidden>
+                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span id="cp-error-text"></span>
+                  </div>
+
+                  <div class="cp-actions">
+                    <button type="button" class="btn btn--secondary btn--xl" id="btn-cp-clear" data-i18n="common.clear">Clear</button>
+                    <button type="button" class="btn btn--primary btn--xl" id="btn-cp-submit" data-i18n="changePin.submit">Update PIN</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Post-transaction & hardware sequence -->
+          <section class="screen screen--status" id="screen-hw-processing" data-screen-id="hw-processing" aria-label="Processing Transaction" hidden>
+            <div class="status-center">
+              <div class="spinner-ring" aria-hidden="true"></div>
+              <h1 class="status-headline" id="hw-proc-title">Processing your transaction...</h1>
+              <p class="status-sub">Please wait.</p>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-receipt-choice" data-screen-id="hw-receipt-choice" aria-label="Receipt Choice" hidden>
+            <div class="choice-center">
+              <h1 class="status-headline">Would you like a printed receipt?</h1>
+              <p class="status-sub tabular-nums" id="hw-receipt-timer-note">Automatically selecting NO in 12s</p>
+              <div class="choice-grid">
+                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-receipt-no">NO</button>
+                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-receipt-yes">YES</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen screen--status screen--take-card" id="screen-hw-take-card" data-screen-id="hw-take-card" role="button" tabindex="0" aria-label="Please Take Your Card — Click anywhere once removed" hidden>
+            <div class="hardware-center" id="hw-card-wrap" data-urgent="false">
+              <svg class="card-exit-svg" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <rect x="28" y="28" width="124" height="76" rx="10" fill="#0B4A4F" stroke="#012226" stroke-width="2.5"/>
+                <rect x="44" y="50" width="22" height="16" rx="3" fill="#6CE586"/>
+                <line x1="44" y1="82" x2="108" y2="82" stroke="#F3F6F5" stroke-width="3" stroke-linecap="round"/>
+                <path d="M90 22V6M80 14L90 4L100 14" stroke="#0A5434" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h1 class="hardware-headline" id="hw-card-headline">PLEASE TAKE YOUR CARD</h1>
+              <p class="status-sub" id="hw-card-sub">Collect your card before cash is dispensed.</p>
+              <div class="countdown-meter">
+                <div class="countdown-meter__track" aria-hidden="true">
+                  <div class="countdown-meter__fill" id="hw-card-bar"></div>
+                </div>
+                <span class="countdown-meter__secs tabular-nums" id="hw-card-secs">30s</span>
+              </div>
+              <p class="hardware-quiet-prompt" id="hw-card-prompt" data-i18n="hw.cardPrompt">Click anywhere on the screen once you have removed your card.</p>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-counting" data-screen-id="hw-counting" aria-label="Dispensing Cash" hidden>
+            <div class="status-center">
+              <h1 class="status-headline">Dispensing cash...</h1>
+              <p class="status-sub">Please wait.</p>
+              <div class="linear-bar linear-bar--wide" aria-hidden="true">
+                <div class="linear-bar__fill" id="hw-count-bar"></div>
+              </div>
+              <p class="counting-meta tabular-nums" id="hw-count-breakdown">4 × ₱1,000 (4 bills)</p>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-take-cash" data-screen-id="hw-take-cash" aria-label="Please Take Your Cash" hidden>
+            <div class="hardware-center" id="hw-cash-wrap" data-urgent="false">
+              <svg class="cash-exit-svg" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+                <!-- Recessed dispenser slot -->
+                <rect x="16" y="8" width="148" height="24" rx="6" fill="#012226"/>
+                <rect x="24" y="15" width="132" height="10" rx="3" fill="#0B4A4F"/>
+                <rect x="28" y="18" width="124" height="5" rx="2" fill="#021518"/>
+                <!-- Stacked PHP bills emerging -->
+                <path d="M40 22H148L142 74C141.5 78 138.2 81 134 81H36C31.8 81 28.5 78 29 74L40 22Z" fill="#0A5434" stroke="#012226" stroke-width="2"/>
+                <path d="M36 22H144L148 80C148.4 84 145.2 87 141 87H39C34.8 87 31.6 84 32 80L36 22Z" fill="#0B4A4F" stroke="#012226" stroke-width="2.5"/>
+                <rect x="44" y="34" width="92" height="42" rx="4" stroke="#6CE586" stroke-opacity="0.7" stroke-width="1.8"/>
+                <rect x="76" y="22" width="28" height="65" fill="#6CE586" fill-opacity="0.18"/>
+                <circle cx="90" cy="55" r="14" fill="#6CE586"/>
+                <text x="90" y="61" text-anchor="middle" fill="#012226" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="18">₱</text>
+                <line x1="52" y1="45" x2="66" y2="45" stroke="#F3F6F5" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="114" y1="65" x2="128" y2="65" stroke="#F3F6F5" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Downward collection arrow -->
+                <path d="M90 95V113M80 105L90 115L100 105" stroke="#0A5434" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="cash-dispensed-amount tabular-nums" id="hw-cash-total">₱0.00</div>
+              <h1 class="hardware-headline" id="hw-cash-headline">PLEASE TAKE YOUR CASH</h1>
+              <p class="status-sub tabular-nums" id="hw-cash-notes">4 × ₱1,000</p>
+              <div class="countdown-meter">
+                <div class="countdown-meter__track" aria-hidden="true">
+                  <div class="countdown-meter__fill" id="hw-cash-bar"></div>
+                </div>
+                <span class="countdown-meter__secs tabular-nums" id="hw-cash-secs">30s</span>
+              </div>
+              <button type="button" class="btn btn--primary btn--xl" id="btn-hw-took-cash">Take Cash</button>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-receipt" data-screen-id="hw-receipt" aria-label="Thermal Receipt Slip" hidden>
+            <div class="slip-stage">
+              <div class="slip-printing" id="hw-slip-printing" hidden>
+                <div class="spinner-ring" aria-hidden="true"></div>
+                <h1 class="status-headline">Printing receipt...</h1>
+                <p class="status-sub">Please wait.</p>
+              </div>
+
+              <div class="slip-view" id="hw-slip-view" hidden>
+                <article class="thermal-slip" aria-label="Philippine ATM Thermal Slip">
+                  <div class="thermal-slip__head">
+                    <strong>QUANTUM BANK</strong>
+                    <span>THE FUTURE OF FINANCE</span>
+                  </div>
+                  <div class="thermal-slip__rule"></div>
+                  <dl class="thermal-slip__dl" id="thermal-slip-dl"></dl>
+                  <div class="thermal-slip__rule"></div>
+                  <p class="thermal-slip__hotline">24-HR HOTLINE: (02) 8888-7200<br>THANK YOU FOR BANKING WITH US</p>
+                </article>
+
+                <div class="slip-side">
+                  <h1 class="screen-title" id="slip-side-title">Receipt Printed</h1>
+                  <p class="screen-subtitle" id="slip-side-sub">Please collect your thermal slip.</p>
+                  <button type="button" class="btn btn--secondary btn--lg btn--full" data-toggle-privacy>
+                    <span><span class="privacy-label">Show</span> Balance on Slip</span>
+                  </button>
+                  <button type="button" class="btn btn--primary btn--xl btn--full" id="btn-hw-slip-done">Continue</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-another" data-screen-id="hw-another" aria-label="Another Transaction" hidden>
+            <div class="choice-center">
+              <h1 class="status-headline">Would you like another transaction?</h1>
+              <p class="status-sub">Select YES to return to the Main Menu, or NO to collect your card.</p>
+              <div class="choice-grid">
+                <button type="button" class="btn btn--secondary btn--huge" id="btn-hw-another-no">NO</button>
+                <button type="button" class="btn btn--primary btn--huge" id="btn-hw-another-yes">YES</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen screen--status" id="screen-hw-farewell" data-screen-id="hw-farewell" aria-label="Session Ending" hidden>
+            <div class="status-center" id="hw-farewell-box" data-variant="ok">
+              <div class="farewell-mark" id="hw-farewell-icon" aria-hidden="true">
+                <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h1 class="status-headline" id="hw-farewell-title">Thank you for banking with Quantum Bank.</h1>
+              <p class="status-sub farewell-tagline" id="hw-farewell-sub">THE FUTURE OF FINANCE</p>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Inactivity timeout modal -->
+        <div class="idle-modal-overlay" id="idle-timeout-modal" role="dialog" aria-modal="true" aria-labelledby="idle-modal-title" data-open="false" hidden>
+          <div class="idle-modal">
+            <h2 class="idle-modal__title" id="idle-modal-title">Do you need more time?</h2>
+            <p class="idle-modal__sub">Your session will end and return your card automatically.</p>
+            <div class="idle-modal__secs tabular-nums" id="idle-modal-secs">15s</div>
+            <div class="countdown-meter__track" aria-hidden="true">
+              <div class="countdown-meter__fill" id="idle-modal-bar"></div>
+            </div>
+            <div class="idle-modal__btns">
+              <button type="button" class="btn btn--danger-outline btn--xl" id="btn-idle-no">NO, RETURN CARD</button>
+              <button type="button" class="btn btn--primary btn--xl" id="btn-idle-yes">YES, CONTINUE</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
